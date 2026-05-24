@@ -10,19 +10,21 @@ bool IsPointInCircle(float px, float py, Transform_t &t, float radius) {
   return (dx * dx + dy * dy) <= radius * radius;
 }
 
+
 void Editor_t::getSelected(Registry_t &registry) {
-  if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-
-    Vector2 mouse = GetMousePosition();
-
-    each<Transform_t>(registry, [&](Entity_t e, Transform_t &t) {
-      if (IsPointInCircle(mouse.x, mouse.y, t, 20)) {
-        std::cout << "Selected" << e << "\n";
-        selected = e;
-      }
-    });
-  }
+    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
+        Vector2 mouse = GetMousePosition();
+        each<Transform_t>(registry, [&](Entity_t e, Transform_t &t) {
+        if (!hasComponent<Sprite_t>(registry, e)){return;}
+        auto spriteComponent = getComponent<Sprite_t>(registry, e);
+            Rectangle bounds = { t.x, t.y, 32.f * spriteComponent.scale, 32.f * spriteComponent.scale };
+            if (CheckCollisionPointRec(mouse, bounds)) {
+                selected = e;
+            }
+        });
+    }
 }
+
 
 void Editor_t::update(Registry_t &registry) {
   getSelected(registry);

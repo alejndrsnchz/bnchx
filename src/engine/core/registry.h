@@ -1,30 +1,25 @@
 #pragma once
-#include "../ecs/components/transform.h"
-#include "../ecs/components/velocity.h"
 #include "../ecs/entity.h"
 #include "componentStorage.h"
+#include "../ecs/components/components.h"
+#include <typeindex>
+#include <any>
+#include <unordered_map>
+
 
 struct Registry_t {
 
   componentStorage_t<Transform_t> transforms;
   componentStorage_t<Velocity_t> velocities;
 
-  template <typename T> componentStorage_t<T> &getStorage();
+  template <typename T> componentStorage_t<T> &getStorage() {
+        auto type = std::type_index(typeid(T));
+        storages.try_emplace(type, componentStorage_t<T>{});
+        return std::any_cast<componentStorage_t<T>&>(storages[type]);
+    }
+
+    std::unordered_map<std::type_index, std::any> storages;
 };
-
-/* ================= STORAGE SPECIALIZATION ================= */
-
-template <>
-inline componentStorage_t<Transform_t> &Registry_t::getStorage<Transform_t>() {
-  return transforms;
-}
-
-template <>
-inline componentStorage_t<Velocity_t> &Registry_t::getStorage<Velocity_t>() {
-  return velocities;
-}
-
-/* ================= GENERIC FUNCTIONS ================= */
 
 template <typename T>
 void addComponent(Registry_t &registry, Entity_t entity, const T &component) {

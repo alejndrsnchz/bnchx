@@ -4,6 +4,7 @@
 add_subdirectory(engine/core)
 add_subdirectory(engine/ecs)
 add_subdirectory(engine/render)
+add_subdirectory(engine/resources)
 
 # -----------------------
 # Other libraries

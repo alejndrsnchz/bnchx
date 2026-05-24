@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstdint>
-struct Velocity_t {
-  float vx, vy;
+struct Transform_t {
+  float x, y;
 };

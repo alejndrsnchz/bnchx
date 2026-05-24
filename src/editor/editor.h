@@ -1,5 +1,5 @@
 #pragma once
-#include "../core/registry.h"
+#include "../engine/core/registry.h"
 
 struct Editor_t {
 
