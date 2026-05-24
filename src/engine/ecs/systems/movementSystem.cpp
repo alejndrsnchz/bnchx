@@ -9,7 +9,6 @@ void movementSystem(Registry_t &registry, float dt) {
     auto &vel = getComponent<Velocity_t>(registry, entity);
 
     transform.x += vel.vx * dt;
-    transform.y += vel.vx * dt;
-    std::cout << "MOVE: " << transform.x << std::endl;
+    transform.y += vel.vy * dt;
   });
 }

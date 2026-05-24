@@ -1,0 +1,17 @@
+# -----------------------
+# Engine modules
+# -----------------------
+add_subdirectory(engine/core)
+add_subdirectory(engine/ecs)
+add_subdirectory(engine/render)
+
+# -----------------------
+# Other libraries
+# -----------------------
+add_subdirectory(utils)
+add_subdirectory(editor)
+
+# -----------------------
+# App (entrypoint)
+# -----------------------
+add_subdirectory(app)

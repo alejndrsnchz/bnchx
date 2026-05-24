@@ -1,11 +1,10 @@
-#include "core/registry.h"
-#include "ecs/components/transform.h"
-#include "ecs/components/velocity.h"
-#include "ecs/entity.h"
-#include "ecs/systems/movementSystem.h"
-#include "editor/editor.h"
-#include "render/render.h"
-#include <iostream>
+#include "../engine/core/registry.h"
+#include "../engine/ecs/components/transform.h"
+#include "../engine/ecs/components/velocity.h"
+#include "../engine/ecs/entity.h"
+#include "../engine/ecs/systems/movementSystem.h"
+#include "../editor/editor.h"
+#include "../render/render.h"
 
 int main(void) {
   Registry_t registry{};
@@ -18,9 +17,7 @@ int main(void) {
   addComponent<Velocity_t>(registry, ent2, {9.f, 2.f});
   addComponent<Transform_t>(registry, ent2, {90.f, 78.f});
   RenderSystem_t render{900, 500, (char *)"Simulator"};
-
   while (!WindowShouldClose()) {
-    std::cout << "FRAME\n";
     float dt = GetFrameTime();
     movementSystem(registry, dt);
     ClearBackground(BLACK);

@@ -1,0 +1,9 @@
+void GuiFloatSlider(Rectangle r, const char *label, float *value, float min, float max)
+{
+    GuiSliderBar(r, label, NULL, value, min, max);
+
+    char buf[32];
+    sprintf(buf, "%.2f", *value);
+
+    DrawText(buf, r.x + r.width + 10, r.y, 10, DARKGRAY);
+}
