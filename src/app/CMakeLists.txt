@@ -10,6 +10,7 @@ add_custom_command(TARGET simulator POST_BUILD
 
 target_link_libraries(simulator
     PRIVATE
+    simulation
     engine_resources
     raylib
     raygui

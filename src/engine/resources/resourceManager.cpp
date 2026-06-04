@@ -21,8 +21,10 @@ Texture2D &ResourceManager_t::getTexture(uint32_t id){
     return textures.at(id);   
 }
 
-ResourceManager_t::~ResourceManager_t() {
+
+void ResourceManager_t::unload() {
     for (auto& texture : textures) {
         UnloadTexture(texture);
     }
+    textures.clear();
 }

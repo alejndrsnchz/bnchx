@@ -1,4 +1,5 @@
 #pragma once
-#include "../../core/registry.h"
+#include "../../simulation/world.h"
 
-void movementSystem(Registry_t &registry, float delta);
+
+void movementSystem(World_t &world, float delta);

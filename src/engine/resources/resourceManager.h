@@ -9,7 +9,7 @@ struct ResourceManager_t{
     void loadTexture(const std::string& path);
     Texture2D &getTexture(uint32_t id);
     std::vector<Texture2D> textures;
-    ~ResourceManager_t();
+    void unload();
 };
 
 

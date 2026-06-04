@@ -13,6 +13,8 @@ target_link_libraries(editor
         engine_ecs
         engine_render
     PRIVATE
+        simulation
+        commands
         engine_utils
         raygui
         engine_options

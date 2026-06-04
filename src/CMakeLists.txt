@@ -11,6 +11,7 @@ add_subdirectory(engine/resources)
 # -----------------------
 add_subdirectory(utils)
 add_subdirectory(editor)
+add_subdirectory(simulation)
 
 # -----------------------
 # App (entrypoint)

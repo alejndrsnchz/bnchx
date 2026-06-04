@@ -1,17 +1,21 @@
 #pragma once
-#include "../engine/core/registry.h"
+#include "../simulation/world.h"
+#include "../simulation/commands/commandManager.h"
+#include "render.h"
 
 struct Editor_t {
+    Entity_t selected = 0;
+    template <typename T> T *getComp(World_t &world) {
+        if (selected != 0 && world.hasComponent<T>( selected)) {
 
-  Entity_t selected = 0;
-  template <typename T> T *getTransform(Registry_t &registry) {
-    if (selected != 0 && hasComponent<T>(registry, selected)) {
-
-      return &getComponent<T>(registry, selected);
+        return &world.getComponent<T>(selected);
+        }
+        return nullptr;
     }
-    return nullptr;
-  }
-  void update(Registry_t &registry);
-  void render(Registry_t &registry);
-  void getSelected(Registry_t &registry);
+    void update(World_t &world, Layout_t layout);
+    void handleInput(World_t &world);
+    void render(World_t &world, Layout_t layout);
+    void getSelected(World_t &world);
+private:
+    CommandManager_t commandManager;
 };
