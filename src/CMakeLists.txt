@@ -1,19 +1,15 @@
-# -----------------------
-# Engine modules
-# -----------------------
-add_subdirectory(engine/core)
-add_subdirectory(engine/ecs)
-add_subdirectory(engine/render)
-add_subdirectory(engine/resources)
+add_subdirectory(engine)
 
-# -----------------------
-# Other libraries
-# -----------------------
-add_subdirectory(utils)
-add_subdirectory(editor)
 add_subdirectory(simulation)
+
+if(SIMENGINE_BUILD_EDITOR)
+    add_subdirectory(utils)
+    add_subdirectory(editor)
+endif()
 
 # -----------------------
 # App (entrypoint)
 # -----------------------
-add_subdirectory(app)
+if(SIMENGINE_BUILD_APP)
+    add_subdirectory(app)
+endif()

@@ -1,13 +1,49 @@
+# Build outputs
 build/
-*.o
-*.a
-*.so
-*.out
-CMakeCache.txt
+cmake-build-*/
 CMakeFiles/
+CMakeCache.txt
 cmake_install.cmake
 Makefile
-.vscode/
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Generated tooling files
 compile_commands.json
-assets/
-test/
+
+# Runtime/editor local state
+imgui.ini
+imgui_log.txt
+raygui.ini
+
+# Local IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local assistant/cache state
+.cache/
+.codex/
+.agents/
+
+# Local scratch and logs
+*.log
+*.tmp
+*.bak
+*.orig
+font_test
+test.cpp

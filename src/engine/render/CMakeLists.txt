@@ -7,7 +7,10 @@ target_include_directories(engine_render
 )
 
 target_link_libraries(engine_render
-    PUBLIC engine_core
-    PRIVATE engine_options engine_warnings
-    PUBLIC raygui
+    PUBLIC
+        engine_core
+        engine_resources
+        raylib
 )
+
+simengine_configure_target(engine_render)

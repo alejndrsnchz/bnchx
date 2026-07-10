@@ -1,10 +1,17 @@
 #pragma once
+#include "../../core/componentTraits.h"
 #include <cstdint>
 
-struct Sprite_t{
+struct Sprite_t {
     uint32_t textureID;
     float scale;
     int frameCount;
     float frameTime;
     bool loop;
+};
+
+template <>
+struct ComponentTraits<Sprite_t>
+    : ComponentTraitsBase<ComponentID::Sprite> {
+    static constexpr std::string_view name = "Sprite";
 };

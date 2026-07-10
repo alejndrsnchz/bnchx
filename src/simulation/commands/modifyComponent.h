@@ -1,6 +1,7 @@
 #pragma once
 #include "icommand.h"
 #include <functional>
+#include <any>
 
 
 struct ModifyComponentCommand : ICommand {
