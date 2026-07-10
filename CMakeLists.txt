@@ -18,9 +18,13 @@ option(SIMENGINE_ENABLE_ASAN "Enable AddressSanitizer" OFF)
 option(SIMENGINE_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
 option(SIMENGINE_BUILD_EDITOR "Build editor module" ON)
 option(SIMENGINE_BUILD_APP "Build main app" ON)
+set(SIMENGINE_DEPENDENCY_MODE "FETCH" CACHE STRING
+    "Dependency provider: FETCH or SYSTEM")
+set_property(CACHE SIMENGINE_DEPENDENCY_MODE PROPERTY STRINGS FETCH SYSTEM)
 set(SIMENGINE_EDITOR_BACKEND "imgui" CACHE STRING "Editor backend: raygui or imgui")
 set_property(CACHE SIMENGINE_EDITOR_BACKEND PROPERTY STRINGS raygui imgui)
 string(TOLOWER "${SIMENGINE_EDITOR_BACKEND}" SIMENGINE_EDITOR_BACKEND_NORMALIZED)
+string(TOUPPER "${SIMENGINE_DEPENDENCY_MODE}" SIMENGINE_DEPENDENCY_MODE_NORMALIZED)
 
 # -----------------------
 # Global compile config
@@ -61,20 +65,9 @@ if(SIMENGINE_ENABLE_UBSAN)
 endif()
 
 # -----------------------
-# External libs
+# External dependencies
 # -----------------------
-add_library(raygui INTERFACE)
-target_include_directories(raygui INTERFACE
-    ${CMAKE_CURRENT_SOURCE_DIR}/external/raygui
-)
-
-find_package(raylib REQUIRED)
-
-if(SIMENGINE_BUILD_EDITOR AND SIMENGINE_EDITOR_BACKEND_NORMALIZED STREQUAL "imgui")
-    include(cmake/DearImGui.cmake)
-elseif(SIMENGINE_BUILD_EDITOR AND NOT (SIMENGINE_EDITOR_BACKEND_NORMALIZED STREQUAL "raygui"))
-    message(FATAL_ERROR "Unsupported SIMENGINE_EDITOR_BACKEND: ${SIMENGINE_EDITOR_BACKEND}")
-endif()
+include(cmake/Dependencies.cmake)
 
 # -----------------------
 # Subdirectories

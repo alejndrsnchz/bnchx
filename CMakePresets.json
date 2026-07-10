@@ -12,7 +12,16 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "SIMENGINE_DEPENDENCY_MODE": "FETCH"
+      }
+    },
+    {
+      "name": "system-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "SIMENGINE_DEPENDENCY_MODE": "SYSTEM"
       }
     },
     {
@@ -65,6 +74,22 @@
         "SIMENGINE_BUILD_EDITOR": "OFF",
         "SIMENGINE_BUILD_APP": "ON"
       }
+    },
+    {
+      "name": "linux-system",
+      "displayName": "Linux system packages",
+      "description": "Debug runtime using installed raylib without downloads",
+      "inherits": "system-base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SIMENGINE_BUILD_EDITOR": "OFF",
+        "SIMENGINE_BUILD_APP": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -91,6 +116,10 @@
     {
       "name": "runtime",
       "configurePreset": "runtime"
+    },
+    {
+      "name": "linux-system",
+      "configurePreset": "linux-system"
     }
   ]
 }
