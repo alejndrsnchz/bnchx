@@ -1,7 +1,7 @@
 #pragma once
-#include "../ecs/entity.h"
-#include "componentStorage.h"
-#include "componentTraits.h"
+#include <engine/ecs/entity.h>
+#include <engine/core/componentStorage.h>
+#include <engine/core/componentTraits.h>
 
 #include <array>
 #include <cassert>
@@ -9,6 +9,8 @@
 #include <cstddef>
 #include <memory>
 #include <vector>
+
+namespace AirbotSimulator::ECS {
 
 inline constexpr std::size_t MAX_COMPONENTS = 64;
 using ComponentMask = std::bitset<MAX_COMPONENTS>;
@@ -134,3 +136,5 @@ private:
     std::array<std::unique_ptr<IComponentStorage>, MAX_COMPONENTS> storages;
     Entity_t nextID = 0;
 };
+
+}  // namespace AirbotSimulator::ECS

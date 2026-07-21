@@ -1,6 +1,8 @@
-#include "panelLayout.h"
+#include <editor/raygui/UI/panelLayout.h>
 
 #include <algorithm>
+
+namespace AirbotSimulator::Editor {
 
 PanelLayout_t::PanelLayout_t(
     Rectangle bounds,
@@ -65,3 +67,5 @@ Rectangle PanelLayout_t::controlRow(float height) {
     result.width = std::max(0.0f, result.width - style.labelWidth);
     return result;
 }
+
+}  // namespace AirbotSimulator::Editor

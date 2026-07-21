@@ -2,6 +2,8 @@
 #include <cstddef>
 #include <string_view>
 
+namespace AirbotSimulator::ECS {
+
 enum class ComponentID : std::size_t {
     Transform,
     Velocity,
@@ -29,3 +31,5 @@ struct ComponentTraitsBase {
     static constexpr ComponentID id = ID;
     static constexpr bool editable = true;
 };
+
+}  // namespace AirbotSimulator::ECS

@@ -1,12 +1,14 @@
-#include "format.h"
-#include "GUI.h"
+#include <utils/format.h>
+#include <editor/raygui/UI/GUI.h>
 #include <raygui.h>
 #include <raylib.h>
 #include <stdio.h>
 
+namespace AirbotSimulator::Editor {
+
 void guiFloatSlider(Rectangle r, const char *label, float* value, float min, float max) {   
     char buff[32];
-    formatStr(buff, label, *value);
+    Utils::formatStr(buff, label, *value);
     GuiSliderBar(r, buff, nullptr, value, min, max);
 
 }
@@ -22,3 +24,5 @@ void guiFormatLabel(Rectangle r, const char *label, ...){
 
     GuiLabel(r, buffer);
 }
+
+}  // namespace AirbotSimulator::Editor

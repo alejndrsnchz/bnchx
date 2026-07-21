@@ -1,10 +1,15 @@
 #pragma once
-#include "../../../simulation/world.h"
-#include "../../layout.h"
+#include <raylib.h>
+#include <simulation/world.h>
+#include <editor/layout.h>
+
+namespace AirbotSimulator::Editor {
 
 struct Log{
-    void update(World_t &world, Layout_t layout, Entity_t selected);
+    void update(Simulation::World_t &world, Layout_t layout, ECS::Entity_t selected);
 
 private:
     Vector2 scroll{};
 };
+
+}  // namespace AirbotSimulator::Editor

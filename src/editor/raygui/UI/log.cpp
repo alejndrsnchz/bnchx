@@ -1,8 +1,10 @@
-#include "GUI.h"
-#include "log.h"
-#include "panelLayout.h"
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/log.h>
+#include <editor/raygui/UI/panelLayout.h>
 
-void Log::update(World_t &, Layout_t layout, Entity_t selected) {
+namespace AirbotSimulator::Editor {
+
+void Log::update(Simulation::World_t &, Layout_t layout, ECS::Entity_t selected) {
     PanelLayout_t panel(
         layout.log,
         "Log",
@@ -12,3 +14,5 @@ void Log::update(World_t &, Layout_t layout, Entity_t selected) {
     guiFormatLabel(panel.row(), "Selected: %u", selected);
     guiFormatLabel(panel.row(), "Entities update through World");
 }
+
+}  // namespace AirbotSimulator::Editor

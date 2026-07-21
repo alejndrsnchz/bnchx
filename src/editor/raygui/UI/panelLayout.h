@@ -1,7 +1,9 @@
 #pragma once
-#include "uiStyle.h"
+#include <editor/raygui/UI/uiStyle.h>
 
 #include <raygui.h>
+
+namespace AirbotSimulator::Editor {
 
 class PanelLayout_t {
 public:
@@ -34,3 +36,5 @@ private:
     float contentWidth = 0.0f;
     bool clipping = false;
 };
+
+}  // namespace AirbotSimulator::Editor

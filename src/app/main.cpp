@@ -1,18 +1,41 @@
-#include "../simulation/simulation.h"
+#include <simulation/simulation.h>
+#include <engine/render/render.h>
+#include <engine/resources/resourceManager.h>
 
 #if SIMENGINE_WITH_EDITOR
-#include "../editor/editor.h"
-#include "../editor/layout.h"
+#include <editor/editor.h>
+#include <editor/layout.h>
 #endif
 
 #include <raylib.h>
+#include <filesystem>
 
 int main() {
-    Simulation_t simulation;
+    namespace Render = AirbotSimulator::Render;
+    namespace Simulation = AirbotSimulator::Simulation;
+#if SIMENGINE_WITH_EDITOR
+    namespace Editor = AirbotSimulator::Editor;
+#endif
+
+    SetConfigFlags(FLAG_WINDOW_MAXIMIZED);
+    InitWindow(0, 0, "Simulation");
+    SetTargetFPS(60);
+
+    Render::ResourceManager_t resources;
+    Render::RenderSystem_t renderer(resources);
+
+    const std::filesystem::path assetDirectory =
+        std::filesystem::path(GetApplicationDirectory()) / "assets";
+    resources.init({
+        (assetDirectory / "bot.png").string(),
+        (assetDirectory / "heat.png").string()
+    });
+
+    Simulation::Simulation_t simulation;
     simulation.init();
 
 #if SIMENGINE_WITH_EDITOR
-    Editor_t editor;
+    Editor::Editor_t editor;
 #endif
 
     while (!WindowShouldClose()) {
@@ -25,7 +48,7 @@ int main() {
         };
 
 #if SIMENGINE_WITH_EDITOR
-        const Layout_t layout = Layout_t::compute();
+        const Editor::Layout_t layout = Editor::Layout_t::compute();
         viewport = layout.viewport;
 #endif
 
@@ -33,7 +56,7 @@ int main() {
 
         BeginDrawing();
         ClearBackground({29, 32, 33, 255});
-        simulation.draw(viewport);
+        renderer.draw(simulation.getWorld(), viewport);
 
 #if SIMENGINE_WITH_EDITOR
         editor.update(simulation.getWorld(), layout);
@@ -41,6 +64,10 @@ int main() {
 
         EndDrawing();
     }
+
+    simulation.shutdown();
+    resources.unload();
+    CloseWindow();
 
     return 0;
 }

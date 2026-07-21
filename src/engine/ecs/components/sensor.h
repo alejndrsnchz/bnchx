@@ -1,5 +1,7 @@
 #pragma once
-#include "../../core/componentTraits.h"
+#include <engine/core/componentTraits.h>
+
+namespace AirbotSimulator::ECS {
 
 struct Temperature_t { float value; };
 struct Humidity_t    { float value; };
@@ -47,3 +49,5 @@ struct ComponentTraits<Sensor_t<CO_t>>
     static constexpr std::string_view name = "CO Sensor";
     static constexpr bool editable = false;
 };
+
+}  // namespace AirbotSimulator::ECS

@@ -1,16 +1,18 @@
 #pragma once
-#include "../resources/resourceManager.h"
-#include "../../simulation/world.h"
-#include <cstddef>
+#include <simulation/world.h>
 #include <raylib.h>
 
-class RenderSystem_t {
+namespace AirbotSimulator::Render {
 
+struct ResourceManager_t;
+
+class RenderSystem_t {
 public:
-    RenderSystem_t() = default;
-    RenderSystem_t(size_t wnWd, size_t wnHgt, char wnNm[64]);
-    void draw(World_t &world, ResourceManager_t &resource, Rectangle viewport);
-    void close();
+    explicit RenderSystem_t(ResourceManager_t& resources);
+    void draw(Simulation::World_t& world, Rectangle viewport);
+
 private:
-  size_t screenWidht, screenHeight;
+    ResourceManager_t& resources;
 };
+
+}  // namespace AirbotSimulator::Render

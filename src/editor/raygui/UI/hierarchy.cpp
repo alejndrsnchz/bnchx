@@ -1,11 +1,13 @@
-#include "hierarchy.h"
-#include "GUI.h"
-#include "panelLayout.h"
-#include "transform.h"
+#include <editor/raygui/UI/hierarchy.h>
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/panelLayout.h>
+#include <engine/ecs/components/transform.h>
 
-void Hierarchy::update(World_t &world, Layout_t layout) {
+namespace AirbotSimulator::Editor {
+
+void Hierarchy::update(Simulation::World_t &world, Layout_t layout) {
     std::size_t entityCount = 0;
-    world.each<Transform_t>([&](Entity_t, Transform_t&) {
+    world.each<ECS::Transform_t>([&](ECS::Entity_t, ECS::Transform_t&) {
         ++entityCount;
     });
 
@@ -15,7 +17,9 @@ void Hierarchy::update(World_t &world, Layout_t layout) {
         UI_STYLE.contentHeight(entityCount),
         scroll
     );
-    world.each<Transform_t>([&](Entity_t entity, Transform_t&) {
+    world.each<ECS::Transform_t>([&](ECS::Entity_t entity, ECS::Transform_t&) {
         guiFormatLabel(panel.row(), "Entity %u", entity);
     });
 }
+
+}  // namespace AirbotSimulator::Editor

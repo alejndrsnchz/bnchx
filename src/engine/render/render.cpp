@@ -1,23 +1,22 @@
-#include "render.h"
+#include <engine/render/render.h>
 #include <raylib.h>
-#include "../resources/resourceManager.h"
-#include "../ecs/components/transform.h"
-#include "../ecs/components/sprite.h"
+#include <engine/resources/resourceManager.h>
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/sprite.h>
 
+namespace AirbotSimulator::Render {
 
-RenderSystem_t::RenderSystem_t(size_t wnWd, size_t wnHt, char *nm) 
-: screenWidht(wnWd), screenHeight(wnHt) {
-    SetConfigFlags(FLAG_WINDOW_MAXIMIZED);
-    InitWindow(0, 0, nm);
-    SetTargetFPS(60);
+RenderSystem_t::RenderSystem_t(ResourceManager_t& resources)
+    : resources(resources) {
 }
-void RenderSystem_t::draw(World_t &world, ResourceManager_t &resource, Rectangle viewport) {
+
+void RenderSystem_t::draw(Simulation::World_t& world, Rectangle viewport) {
     BeginScissorMode(viewport.x, viewport.y, viewport.width, viewport.height);
-    world.each<Transform_t>([&](Entity_t entity, Transform_t &transform) {
-    if (!world.hasComponent<Sprite_t>(entity))
+    world.each<ECS::Transform_t>([&](ECS::Entity_t entity, ECS::Transform_t &transform) {
+    if (!world.hasComponent<ECS::Sprite_t>(entity))
         return;
-    auto spriteComponent = world.getComponent<Sprite_t>(entity);
-    auto &sprite = resource.getTexture(spriteComponent.textureID);
+    auto spriteComponent = world.getComponent<ECS::Sprite_t>(entity);
+    auto &sprite = resources.getTexture(spriteComponent.textureID);
     float w = sprite.width * spriteComponent.scale;
     float h = sprite.height * spriteComponent.scale;
     DrawTextureEx(sprite, {transform.x - w/2, transform.y - h/2}, 0.f, spriteComponent.scale, WHITE);
@@ -26,6 +25,4 @@ void RenderSystem_t::draw(World_t &world, ResourceManager_t &resource, Rectangle
     EndScissorMode();
 }
 
-void RenderSystem_t::close(){
-    CloseWindow();
-}
+}  // namespace AirbotSimulator::Render

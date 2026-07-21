@@ -1,20 +1,22 @@
-#include "../editorBackend.h"
+#include <editor/editorBackend.h>
 
-#include "UI/hierarchy.h"
-#include "UI/inspector.h"
-#include "UI/log.h"
-#include "UI/topBar.h"
-#include "UI/viewport.h"
+#include <editor/raygui/UI/hierarchy.h>
+#include <editor/raygui/UI/inspector.h>
+#include <editor/raygui/UI/log.h>
+#include <editor/raygui/UI/topBar.h>
+#include <editor/raygui/UI/viewport.h>
 
-#include "../../engine/ecs/components/sprite.h"
-#include "../../engine/ecs/components/transform.h"
-#include "../../simulation/commands/commandManager.h"
-#include "../../simulation/commands/createEntity.h"
+#include <engine/ecs/components/sprite.h>
+#include <engine/ecs/components/transform.h>
+#include <simulation/commands/commandManager.h>
+#include <simulation/commands/createEntity.h>
 
 #include <filesystem>
 #include <memory>
 #include <raygui.h>
 #include <raylib.h>
+
+namespace AirbotSimulator::Editor {
 
 namespace {
 
@@ -30,14 +32,14 @@ public:
     RayguiEditorBackend();
     ~RayguiEditorBackend() override;
 
-    void update(World_t& world, Layout_t layout) override;
+    void update(Simulation::World_t& world, Layout_t layout) override;
 
 private:
-    void getSelected(World_t& world, Layout_t layout);
+    void getSelected(Simulation::World_t& world, Layout_t layout);
 
-    Entity_t selected = 0;
+    ECS::Entity_t selected = 0;
     bool customStyleLoaded = false;
-    CommandManager_t commandManager;
+    Simulation::CommandManager_t commandManager;
     Inspector inspector;
     Hierarchy hierarchy;
     Viewport viewport;
@@ -64,14 +66,14 @@ RayguiEditorBackend::~RayguiEditorBackend() {
     if (customStyleLoaded) GuiLoadStyleDefault();
 }
 
-void RayguiEditorBackend::getSelected(World_t& world, Layout_t layout) {
-    Entity_t newSelected = 0;
+void RayguiEditorBackend::getSelected(Simulation::World_t& world, Layout_t layout) {
+    ECS::Entity_t newSelected = 0;
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
         Vector2 mouse = GetMousePosition();
-        world.each<Transform_t>([&](Entity_t entity, Transform_t& transform) {
-            if (!world.hasComponent<Sprite_t>(entity)) return;
+        world.each<ECS::Transform_t>([&](ECS::Entity_t entity, ECS::Transform_t& transform) {
+            if (!world.hasComponent<ECS::Sprite_t>(entity)) return;
 
-            const auto& sprite = world.getComponent<Sprite_t>(entity);
+            const auto& sprite = world.getComponent<ECS::Sprite_t>(entity);
             const float width = 32.0f * sprite.scale;
             const float height = 32.0f * sprite.scale;
             const Rectangle bounds = {
@@ -91,12 +93,12 @@ void RayguiEditorBackend::getSelected(World_t& world, Layout_t layout) {
     }
 }
 
-void RayguiEditorBackend::update(World_t& world, Layout_t layout) {
+void RayguiEditorBackend::update(Simulation::World_t& world, Layout_t layout) {
     getSelected(world, layout);
 
-    std::unique_ptr<ICommand> command;
+    std::unique_ptr<Simulation::ICommand> command;
     if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
-        auto createCommand = std::make_unique<CreateEntityCommand>();
+        auto createCommand = std::make_unique<Simulation::CreateEntityCommand>();
         const Vector2 mousePos = GetMousePosition();
         createCommand->position = {mousePos.x, mousePos.y};
         command = std::move(createCommand);
@@ -116,3 +118,5 @@ void RayguiEditorBackend::update(World_t& world, Layout_t layout) {
 std::unique_ptr<IEditorBackend> createEditorBackend() {
     return std::make_unique<RayguiEditorBackend>();
 }
+
+}  // namespace AirbotSimulator::Editor

@@ -5,17 +5,14 @@ add_library(simulation STATIC
 )
 
 target_include_directories(simulation
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+    PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 
 target_link_libraries(simulation
     PUBLIC
         engine_core
-        raylib
     PRIVATE
         engine_ecs
-        engine_render
-        engine_resources
 )
 
 simengine_configure_target(simulation)
@@ -26,7 +23,7 @@ if(SIMENGINE_BUILD_EDITOR)
     )
 
     target_include_directories(commands
-        PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/commands
+        PUBLIC ${PROJECT_SOURCE_DIR}/src
     )
 
     target_link_libraries(commands

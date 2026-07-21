@@ -1,8 +1,10 @@
-#include "GUI.h"
-#include "viewport.h"
-#include "uiStyle.h"
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/viewport.h>
+#include <editor/raygui/UI/uiStyle.h>
 
-void Viewport::update(World_t &, Layout_t layout){
+namespace AirbotSimulator::Editor {
+
+void Viewport::update(Simulation::World_t &, Layout_t layout){
     const Rectangle viewport = layout.viewport;
     guiFormatLabel(
         {
@@ -15,3 +17,5 @@ void Viewport::update(World_t &, Layout_t layout){
         GetFPS()
     );
 }
+
+}  // namespace AirbotSimulator::Editor

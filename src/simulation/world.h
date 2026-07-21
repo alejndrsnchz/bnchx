@@ -1,7 +1,8 @@
 #pragma once
-#include "../engine/core/registry.h"
-#include <raylib.h>
+#include <engine/core/registry.h>
+#include <engine/core/mathTypes.h>
 
+namespace AirbotSimulator::Simulation {
 
 struct WorldSettings_t {
     float gravity    = -9.8f;
@@ -15,29 +16,29 @@ struct WorldSettings_t {
     float CO2Level = 0.04f;
     float COLevel = 0.01f;
     float GasDiffusionRate = 0.1f;
-    Vector2 windDirection = {0, 0};
-    Rectangle bounds = {0, 0, 900, 500};
+    Core::Vect2_t windDirection = {0, 0};
+    Core::Bound_t bounds = {0, 0, 900, 500};
 };
 
 struct World_t {
-    Entity_t createEntity();
-    Entity_t createBot(Vector2 position);
-    Entity_t createHeatSource(Vector2 position);
+    ECS::Entity_t createEntity();
+    ECS::Entity_t createBot(Core::Vect2_t position);
+    ECS::Entity_t createHeatSource(Core::Vect2_t position);
     template <typename T>
-    void addComponent(Entity_t entity, const T &component) {
+    void addComponent(ECS::Entity_t entity, const T &component) {
         ecs.addComponent(entity, component);
     }
     template <typename T>
-    T &getComponent(Entity_t entity) {
+    T &getComponent(ECS::Entity_t entity) {
         return ecs.getComponent<T>(entity);
     }
     template <typename T>
-    bool hasComponent(Entity_t entity) {
+    bool hasComponent(ECS::Entity_t entity) {
         return ecs.hasComponent<T>(entity);
     }
 
-    ComponentMask getMask(Entity_t entity);
-    const ComponentInfo& getComponentInfo(ComponentID id) const;
+    ECS::ComponentMask getMask(ECS::Entity_t entity);
+    const ECS::ComponentInfo& getComponentInfo(ECS::ComponentID id) const;
 
     template <typename T, typename Func>
     void each(Func func) {
@@ -47,6 +48,8 @@ struct World_t {
     const WorldSettings_t getSettings() { return settings; }
 
 private:
-    Registry_t ecs;
+    ECS::Registry_t ecs;
     WorldSettings_t settings;
 };
+
+}  // namespace AirbotSimulator::Simulation

@@ -1,4 +1,8 @@
 #pragma once
-#include "../../simulation/world.h"
+#include <simulation/world.h>
 
-void movementSystem(World_t &world, float delta);
+namespace AirbotSimulator::ECS {
+
+void movementSystem(Simulation::World_t& world, float delta);
+
+}  // namespace AirbotSimulator::ECS

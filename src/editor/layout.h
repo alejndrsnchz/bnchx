@@ -1,6 +1,8 @@
 #pragma once
 #include <raylib.h>
 
+namespace AirbotSimulator::Editor {
+
 struct Layout_t {
     Rectangle topBar;
     Rectangle hierarchy;
@@ -10,3 +12,5 @@ struct Layout_t {
     
     static Layout_t compute();
 };
+
+}  // namespace AirbotSimulator::Editor

@@ -1,6 +1,8 @@
 #pragma once
-#include "../ecs/entity.h"
+#include <engine/ecs/entity.h>
 #include <vector>
+
+namespace AirbotSimulator::ECS {
 
 
 struct IComponentStorage {
@@ -54,3 +56,4 @@ struct componentStorage_t : IComponentStorage {
     }
 };
 
+}  // namespace AirbotSimulator::ECS

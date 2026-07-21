@@ -5,8 +5,7 @@ add_library(engine_ecs STATIC
 )
 
 target_include_directories(engine_ecs
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/components
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+    PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 
 target_link_libraries(engine_ecs

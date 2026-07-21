@@ -1,8 +1,10 @@
-#include "movementSystem.h"
-#include "../ecs/components/transform.h"
-#include "../ecs/components/velocity.h"
+#include <engine/ecs/systems/movementSystem.h>
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/velocity.h>
 
-void movementSystem(World_t &world, float dt) {
+namespace AirbotSimulator::ECS {
+
+void movementSystem(Simulation::World_t& world, float dt) {
 
   world.each<Transform_t>([&](Entity_t entity, Transform_t &transform) {
     if (!world.hasComponent<Velocity_t>(entity))
@@ -13,3 +15,5 @@ void movementSystem(World_t &world, float dt) {
     transform.y += vel.vy * dt;
   });
 }
+
+}  // namespace AirbotSimulator::ECS

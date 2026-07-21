@@ -1,20 +1,25 @@
 #pragma once
-#include "../../../simulation/world.h"
-#include "panelLayout.h"
+#include <raylib.h>
+#include <simulation/world.h>
+#include <editor/raygui/UI/panelLayout.h>
 
-std::size_t componentEditorRowCount(ComponentID component);
+namespace AirbotSimulator::Editor {
+
+std::size_t componentEditorRowCount(ECS::ComponentID component);
 
 void drawComponentEditorBody(
-    World_t& world,
-    Entity_t entity,
-    ComponentID component,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
+    ECS::ComponentID component,
     PanelLayout_t& layout
 );
 
 void drawComponentEditor(
-    World_t& world,
-    Entity_t entity,
-    ComponentID component,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
+    ECS::ComponentID component,
     Rectangle bounds,
     Vector2& scroll
 );
+
+}  // namespace AirbotSimulator::Editor

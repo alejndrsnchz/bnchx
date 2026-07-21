@@ -1,24 +1,26 @@
-#include "componentSummary.h"
-#include "GUI.h"
-#include "panelLayout.h"
+#include <editor/raygui/UI/componentSummary.h>
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/panelLayout.h>
 
-#include "../../../engine/ecs/components/componentCatalog.h"
-#include "../../../engine/ecs/components/heatSource.h"
-#include "../../../engine/ecs/components/sensor.h"
-#include "../../../engine/ecs/components/sprite.h"
-#include "../../../engine/ecs/components/transform.h"
-#include "../../../engine/ecs/components/velocity.h"
+#include <engine/ecs/components/componentCatalog.h>
+#include <engine/ecs/components/heatSource.h>
+#include <engine/ecs/components/sensor.h>
+#include <engine/ecs/components/sprite.h>
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/velocity.h>
 
 #include <array>
 
+namespace AirbotSimulator::Editor {
+
 namespace {
 
-using SummaryDrawer = void (*)(World_t&, Entity_t, PanelLayout_t&);
+using SummaryDrawer = void (*)(Simulation::World_t&, ECS::Entity_t, PanelLayout_t&);
 
 template <typename Component, typename Formatter>
 void drawIfPresent(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout,
     Formatter formatter
 ) {
@@ -27,11 +29,11 @@ void drawIfPresent(
 }
 
 void drawTransformSummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    drawIfPresent<Transform_t>(
+    drawIfPresent<ECS::Transform_t>(
         world,
         entity,
         layout,
@@ -42,11 +44,11 @@ void drawTransformSummary(
 }
 
 void drawVelocitySummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    drawIfPresent<Velocity_t>(
+    drawIfPresent<ECS::Velocity_t>(
         world,
         entity,
         layout,
@@ -57,11 +59,11 @@ void drawVelocitySummary(
 }
 
 void drawSpriteSummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    drawIfPresent<Sprite_t>(
+    drawIfPresent<ECS::Sprite_t>(
         world,
         entity,
         layout,
@@ -72,28 +74,30 @@ void drawSpriteSummary(
 }
 
 void drawHeatSourceSummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    drawIfPresent<HeatSource_t>(
+    drawIfPresent<ECS::HeatSource_t>(
         world,
         entity,
         layout,
         [&](const auto& value, PanelLayout_t& panel) {
-            guiFormatLabel(panel.row(), "Heat: %.0f", value.heat);
+            guiFormatLabel(
+                panel.row(), "Source: %.0f C", value.temperatureCelsius
+            );
         }
     );
 }
 
 template <typename Reading>
 void drawSensorSummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout,
     const char* label
 ) {
-    drawIfPresent<Sensor_t<Reading>>(
+    drawIfPresent<ECS::Sensor_t<Reading>>(
         world,
         entity,
         layout,
@@ -104,34 +108,34 @@ void drawSensorSummary(
 }
 
 constexpr std::array<SummaryDrawer, static_cast<std::size_t>(
-    ComponentID::Count
+    ECS::ComponentID::Count
 )> SUMMARY_DRAWERS = {{
     drawTransformSummary,
     drawVelocitySummary,
     drawSpriteSummary,
     drawHeatSourceSummary,
-    [](World_t& world, Entity_t entity, PanelLayout_t& layout) {
-        drawSensorSummary<Temperature_t>(world, entity, layout, "Temperature");
+    [](Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+        drawSensorSummary<ECS::Temperature_t>(world, entity, layout, "Temperature");
     },
-    [](World_t& world, Entity_t entity, PanelLayout_t& layout) {
-        drawSensorSummary<Humidity_t>(world, entity, layout, "Humidity");
+    [](Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+        drawSensorSummary<ECS::Humidity_t>(world, entity, layout, "Humidity");
     },
-    [](World_t& world, Entity_t entity, PanelLayout_t& layout) {
-        drawSensorSummary<Pressure_t>(world, entity, layout, "Pressure");
+    [](Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+        drawSensorSummary<ECS::Pressure_t>(world, entity, layout, "Pressure");
     },
-    [](World_t& world, Entity_t entity, PanelLayout_t& layout) {
-        drawSensorSummary<CO2_t>(world, entity, layout, "CO2");
+    [](Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+        drawSensorSummary<ECS::CO2_t>(world, entity, layout, "CO2");
     },
-    [](World_t& world, Entity_t entity, PanelLayout_t& layout) {
-        drawSensorSummary<CO_t>(world, entity, layout, "CO");
+    [](Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+        drawSensorSummary<ECS::CO_t>(world, entity, layout, "CO");
     }
 }};
 
-std::size_t summaryRowCount(World_t& world, Entity_t entity) {
+std::size_t summaryRowCount(Simulation::World_t& world, ECS::Entity_t entity) {
     std::size_t rows = 0;
-    const ComponentMask mask = world.getMask(entity);
+    const ECS::ComponentMask mask = world.getMask(entity);
 
-    for (const auto& info : componentCatalog) {
+    for (const auto& info : ECS::componentCatalog) {
         if (!mask.test(static_cast<std::size_t>(info.id))) continue;
         ++rows;
     }
@@ -142,8 +146,8 @@ std::size_t summaryRowCount(World_t& world, Entity_t entity) {
 } // namespace
 
 void drawComponentSummary(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     Rectangle bounds,
     Vector2& scroll
 ) {
@@ -155,10 +159,12 @@ void drawComponentSummary(
         scroll
     );
 
-    const ComponentMask mask = world.getMask(entity);
-    for (const auto& info : componentCatalog) {
+    const ECS::ComponentMask mask = world.getMask(entity);
+    for (const auto& info : ECS::componentCatalog) {
         const auto index = static_cast<std::size_t>(info.id);
         if (!mask.test(index)) continue;
         SUMMARY_DRAWERS[index](world, entity, layout);
     }
 }
+
+}  // namespace AirbotSimulator::Editor

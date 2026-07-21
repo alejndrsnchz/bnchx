@@ -1,21 +1,22 @@
-#include "world.h"
-#include "../engine/ecs/components/components.h"
-#include "../engine/ecs/components/componentCatalog.h"
+#include <simulation/world.h>
+#include <engine/ecs/components/components.h>
+#include <engine/ecs/components/componentCatalog.h>
 
 #include <cassert>
-#include <raylib.h>
 
-Entity_t World_t::createEntity() {
-    Entity_t entity = ecs.createEntity();
+namespace AirbotSimulator::Simulation {
+
+ECS::Entity_t World_t::createEntity() {
+    ECS::Entity_t entity = ecs.createEntity();
     return entity;
 }
 
-Entity_t World_t::createBot(Vector2 position) {
-    Entity_t entity = ecs.createEntity();
-    Transform_t transform{position.x, position.y};
-    Velocity_t velocity{0.f, 0.f};
-    Sprite_t sprite{0, 5.f, 0, 0, 0};
-    Sensor_t<Temperature_t> sensor{true, 0.f};
+ECS::Entity_t World_t::createBot(Core::Vect2_t position) {
+    ECS::Entity_t entity = ecs.createEntity();
+    ECS::Transform_t transform{position.x, position.y};
+    ECS::Velocity_t velocity{0.f, 0.f};
+    ECS::Sprite_t sprite{0, 5.f, 0, 0, 0};
+    ECS::Sensor_t<ECS::Temperature_t> sensor{true, 0.f};
     ecs.addComponent(entity, transform);
     ecs.addComponent(entity, velocity);
     ecs.addComponent(entity, sprite);
@@ -23,23 +24,25 @@ Entity_t World_t::createBot(Vector2 position) {
     return entity;
 }
 
-ComponentMask World_t::getMask(Entity_t entity) {
+ECS::ComponentMask World_t::getMask(ECS::Entity_t entity) {
     return ecs.getMask(entity);
 }
 
-const ComponentInfo& World_t::getComponentInfo(ComponentID id) const {
+const ECS::ComponentInfo& World_t::getComponentInfo(ECS::ComponentID id) const {
     const auto index = static_cast<std::size_t>(id);
-    assert(index < componentCatalog.size() && "Invalid component ID");
-    return componentCatalog[index];
+    assert(index < ECS::componentCatalog.size() && "Invalid component ID");
+    return ECS::componentCatalog[index];
 }
 
-Entity_t World_t::createHeatSource(Vector2 position) {
-    Entity_t entity = ecs.createEntity();
-    Transform_t transform{position.x, position.y};
-    HeatSource_t heatSource{true, 600.f, 400.f, 4.f};
-    Sprite_t sprite{1, 2.0f, 0, 0, 0};
+ECS::Entity_t World_t::createHeatSource(Core::Vect2_t position) {
+    ECS::Entity_t entity = ecs.createEntity();
+    ECS::Transform_t transform{position.x, position.y};
+    ECS::HeatSource_t heatSource{true, 600.f, 400.f, 4.f};
+    ECS::Sprite_t sprite{1, 2.0f, 0, 0, 0};
     ecs.addComponent(entity, transform);
     ecs.addComponent(entity, heatSource);
     ecs.addComponent(entity, sprite);
     return entity;
 }
+
+}  // namespace AirbotSimulator::Simulation

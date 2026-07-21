@@ -1,20 +1,22 @@
-#include "componentEditors.h"
-#include "GUI.h"
-#include "panelLayout.h"
+#include <editor/raygui/UI/componentEditors.h>
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/panelLayout.h>
 
-#include "../../../engine/ecs/components/componentCatalog.h"
-#include "../../../engine/ecs/components/heatSource.h"
-#include "../../../engine/ecs/components/sensor.h"
-#include "../../../engine/ecs/components/sprite.h"
-#include "../../../engine/ecs/components/transform.h"
-#include "../../../engine/ecs/components/velocity.h"
+#include <engine/ecs/components/componentCatalog.h>
+#include <engine/ecs/components/heatSource.h>
+#include <engine/ecs/components/sensor.h>
+#include <engine/ecs/components/sprite.h>
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/velocity.h>
 
 #include <array>
 #include <string>
 
+namespace AirbotSimulator::Editor {
+
 namespace {
 
-using ComponentEditor = void (*)(World_t&, Entity_t, PanelLayout_t&);
+using ComponentEditor = void (*)(Simulation::World_t&, ECS::Entity_t, PanelLayout_t&);
 
 struct ComponentEditorEntry {
     ComponentEditor draw;
@@ -22,11 +24,11 @@ struct ComponentEditorEntry {
 };
 
 void drawTransform(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    auto& transform = world.getComponent<Transform_t>(entity);
+    auto& transform = world.getComponent<ECS::Transform_t>(entity);
     guiFloatSlider(
         layout.controlRow(),
         "X %.1f", &transform.x, -1000.0f, 2000.0f
@@ -38,11 +40,11 @@ void drawTransform(
 }
 
 void drawVelocity(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    auto& velocity = world.getComponent<Velocity_t>(entity);
+    auto& velocity = world.getComponent<ECS::Velocity_t>(entity);
     guiFloatSlider(
         layout.controlRow(),
         "X %.1f", &velocity.vx, -30.0f, 30.0f
@@ -53,8 +55,8 @@ void drawVelocity(
     );
 }
 
-void drawSprite(World_t& world, Entity_t entity, PanelLayout_t& layout) {
-    auto& sprite = world.getComponent<Sprite_t>(entity);
+void drawSprite(Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+    auto& sprite = world.getComponent<ECS::Sprite_t>(entity);
     guiFloatSlider(
         layout.controlRow(),
         "Scale %.1f", &sprite.scale, 0.1f, 10.0f
@@ -63,32 +65,32 @@ void drawSprite(World_t& world, Entity_t entity, PanelLayout_t& layout) {
 }
 
 void drawHeatSource(
-    World_t& world,
-    Entity_t entity,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
     PanelLayout_t& layout
 ) {
-    auto& heatSource = world.getComponent<HeatSource_t>(entity);
+    auto& heatSource = world.getComponent<ECS::HeatSource_t>(entity);
     Rectangle checkbox = layout.row();
     checkbox.width = 14.0f;
     checkbox.height = 14.0f;
-    GuiCheckBox(checkbox, "Active", &heatSource.isActive);
+    GuiCheckBox(checkbox, "Active", &heatSource.active);
     guiFloatSlider(
         layout.controlRow(),
-        "Heat %.0f", &heatSource.heat, 0.0f, 1000.0f
+        "Temperature %.0f C", &heatSource.temperatureCelsius, -100.0f, 2000.0f
     );
     guiFloatSlider(
         layout.controlRow(),
-        "Radius %.0f", &heatSource.radius, 0.0f, 1000.0f
+        "Radius %.0f", &heatSource.influenceRadius, 0.1f, 1000.0f
     );
     guiFloatSlider(
         layout.controlRow(),
-        "Power %.1f", &heatSource.intensity, 0.0f, 10.0f
+        "Falloff %.1f", &heatSource.falloffExponent, 0.1f, 8.0f
     );
 }
 
 template <typename Reading>
-void drawSensor(World_t& world, Entity_t entity, PanelLayout_t& layout) {
-    auto& sensor = world.getComponent<Sensor_t<Reading>>(entity);
+void drawSensor(Simulation::World_t& world, ECS::Entity_t entity, PanelLayout_t& layout) {
+    auto& sensor = world.getComponent<ECS::Sensor_t<Reading>>(entity);
     Rectangle checkbox = layout.row();
     checkbox.width = 14.0f;
     checkbox.height = 14.0f;
@@ -97,39 +99,39 @@ void drawSensor(World_t& world, Entity_t entity, PanelLayout_t& layout) {
 }
 
 constexpr std::array<ComponentEditorEntry, static_cast<std::size_t>(
-    ComponentID::Count
+    ECS::ComponentID::Count
 )> COMPONENT_EDITORS = {{
     {drawTransform, 2},
     {drawVelocity, 2},
     {drawSprite, 2},
     {drawHeatSource, 4},
-    {drawSensor<Temperature_t>, 2},
-    {drawSensor<Humidity_t>, 2},
-    {drawSensor<Pressure_t>, 2},
-    {drawSensor<CO2_t>, 2},
-    {drawSensor<CO_t>, 2}
+    {drawSensor<ECS::Temperature_t>, 2},
+    {drawSensor<ECS::Humidity_t>, 2},
+    {drawSensor<ECS::Pressure_t>, 2},
+    {drawSensor<ECS::CO2_t>, 2},
+    {drawSensor<ECS::CO_t>, 2}
 }};
 
 } // namespace
 
-std::size_t componentEditorRowCount(ComponentID component) {
+std::size_t componentEditorRowCount(ECS::ComponentID component) {
     const auto index = static_cast<std::size_t>(component);
     if (index >= COMPONENT_EDITORS.size()) return 0;
 
-    const ComponentInfo& info = componentCatalog[index];
+    const ECS::ComponentInfo& info = ECS::componentCatalog[index];
     return COMPONENT_EDITORS[index].rows + (info.editable ? 0 : 1);
 }
 
 void drawComponentEditorBody(
-    World_t& world,
-    Entity_t entity,
-    ComponentID component,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
+    ECS::ComponentID component,
     PanelLayout_t& layout
 ) {
     const auto index = static_cast<std::size_t>(component);
     if (index >= COMPONENT_EDITORS.size()) return;
 
-    const ComponentInfo& info = componentCatalog[index];
+    const ECS::ComponentInfo& info = ECS::componentCatalog[index];
     const auto& editor = COMPONENT_EDITORS[index];
 
     if (!info.editable) {
@@ -143,16 +145,16 @@ void drawComponentEditorBody(
 }
 
 void drawComponentEditor(
-    World_t& world,
-    Entity_t entity,
-    ComponentID component,
+    Simulation::World_t& world,
+    ECS::Entity_t entity,
+    ECS::ComponentID component,
     Rectangle bounds,
     Vector2& scroll
 ) {
     const auto index = static_cast<std::size_t>(component);
     if (index >= COMPONENT_EDITORS.size()) return;
 
-    const ComponentInfo& info = componentCatalog[index];
+    const ECS::ComponentInfo& info = ECS::componentCatalog[index];
     const std::string title(info.name);
     PanelLayout_t layout(
         bounds,
@@ -162,3 +164,5 @@ void drawComponentEditor(
     );
     drawComponentEditorBody(world, entity, component, layout);
 }
+
+}  // namespace AirbotSimulator::Editor

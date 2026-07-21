@@ -1,6 +1,8 @@
 #pragma once
-#include "../../core/componentTraits.h"
+#include <engine/core/componentTraits.h>
 #include <cstdint>
+
+namespace AirbotSimulator::ECS {
 
 struct Sprite_t {
     uint32_t textureID;
@@ -15,3 +17,5 @@ struct ComponentTraits<Sprite_t>
     : ComponentTraitsBase<ComponentID::Sprite> {
     static constexpr std::string_view name = "Sprite";
 };
+
+}  // namespace AirbotSimulator::ECS

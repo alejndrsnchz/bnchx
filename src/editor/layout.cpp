@@ -1,7 +1,9 @@
-#include "layout.h"
-#include "raygui/UI/uiStyle.h"
+#include <editor/layout.h>
+#include <editor/raygui/UI/uiStyle.h>
 
 #include <algorithm>
+
+namespace AirbotSimulator::Editor {
 
 Layout_t Layout_t::compute() {
     const float sw = static_cast<float>(GetScreenWidth());
@@ -62,3 +64,5 @@ Layout_t Layout_t::compute() {
         {0, dockY + dockHeight, sw, logHeight}
     };
 }
+
+}  // namespace AirbotSimulator::Editor

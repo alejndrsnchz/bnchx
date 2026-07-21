@@ -1,11 +1,13 @@
 #pragma once
-#include "../../core/componentTraits.h"
+#include <engine/core/componentTraits.h>
+
+namespace AirbotSimulator::ECS {
 
 struct HeatSource_t {
-    bool isActive; // Whether the heat source is currently active
-    float heat; // The amount of heat emitted by the source
-    float radius; // The radius of effect for the heat source
-    float intensity; // The intensity of the heat source, affecting how quickly it heats up nearby entities
+    bool active = true;
+    float temperatureCelsius = 600.0f;
+    float influenceRadius = 400.0f;
+    float falloffExponent = 4.0f;
 };
 
 template <>
@@ -13,3 +15,5 @@ struct ComponentTraits<HeatSource_t>
     : ComponentTraitsBase<ComponentID::HeatSource> {
     static constexpr std::string_view name = "Heat Source";
 };
+
+}  // namespace AirbotSimulator::ECS

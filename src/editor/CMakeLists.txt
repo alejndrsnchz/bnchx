@@ -36,7 +36,7 @@ add_library(editor STATIC
 )
 
 target_include_directories(editor
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+    PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 
 target_link_libraries(editor

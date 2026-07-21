@@ -1,7 +1,11 @@
 #pragma once
-#include "../../../simulation/world.h"
-#include "../../layout.h"
+#include <simulation/world.h>
+#include <editor/layout.h>
+
+namespace AirbotSimulator::Editor {
 
 struct Viewport {
-    void update(World_t &world, Layout_t layout);
+    void update(Simulation::World_t &world, Layout_t layout);
 };
+
+}  // namespace AirbotSimulator::Editor

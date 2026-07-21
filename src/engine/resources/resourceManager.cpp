@@ -1,5 +1,7 @@
-#include "resourceManager.h"
+#include <engine/resources/resourceManager.h>
 #include <cstdint>
+
+namespace AirbotSimulator::Render {
 
 
 void ResourceManager_t::init(std::vector<std::string> paths){
@@ -28,3 +30,5 @@ void ResourceManager_t::unload() {
     }
     textures.clear();
 }
+
+}  // namespace AirbotSimulator::Render

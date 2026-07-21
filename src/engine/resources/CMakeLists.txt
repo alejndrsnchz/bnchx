@@ -2,7 +2,7 @@ add_library(engine_resources STATIC
     resourceManager.cpp
 )
 target_include_directories(engine_resources
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+    PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 target_link_libraries(engine_resources
     PUBLIC raylib

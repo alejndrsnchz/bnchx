@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cstddef>
 
+namespace AirbotSimulator::Editor {
+
 struct UIStyle_t {
     float framePadding = 4.0f;
     float panelPadding = 4.0f;
@@ -54,3 +56,5 @@ struct UIStyle_t {
 };
 
 inline constexpr UIStyle_t UI_STYLE{};
+
+}  // namespace AirbotSimulator::Editor

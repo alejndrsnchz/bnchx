@@ -3,7 +3,7 @@ add_library(engine_utils STATIC
 )
 
 target_include_directories(engine_utils
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+    PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 
 simengine_configure_target(engine_utils)

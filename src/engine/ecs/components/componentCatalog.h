@@ -1,8 +1,10 @@
 #pragma once
-#include "components.h"
+#include <engine/ecs/components/components.h>
 
 #include <array>
 #include <cstddef>
+
+namespace AirbotSimulator::ECS {
 
 template <typename T>
 consteval ComponentInfo makeComponentInfo() {
@@ -36,3 +38,5 @@ static_assert([] {
     }
     return true;
 }(), "Component catalog must contain every ComponentID in enum order");
+
+}  // namespace AirbotSimulator::ECS

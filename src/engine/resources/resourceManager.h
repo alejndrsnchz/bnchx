@@ -4,6 +4,8 @@
 #include <vector>
 #include <cstdint>
 
+namespace AirbotSimulator::Render {
+
 struct ResourceManager_t{
     void init(std::vector<std::string> paths);
     void loadTexture(const std::string& path);
@@ -12,4 +14,4 @@ struct ResourceManager_t{
     void unload();
 };
 
-
+}  // namespace AirbotSimulator::Render

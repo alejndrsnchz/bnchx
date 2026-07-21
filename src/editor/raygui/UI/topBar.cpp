@@ -1,9 +1,11 @@
-#include "topBar.h"
+#include <editor/raygui/UI/topBar.h>
 
-#include "GUI.h"
-#include "uiStyle.h"
+#include <editor/raygui/UI/GUI.h>
+#include <editor/raygui/UI/uiStyle.h>
 
 #include <array>
+
+namespace AirbotSimulator::Editor {
 
 namespace {
 
@@ -52,3 +54,5 @@ void TopBar_t::update(Layout_t layout) {
         "Scene / Editor"
     );
 }
+
+}  // namespace AirbotSimulator::Editor

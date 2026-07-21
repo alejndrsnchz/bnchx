@@ -1,8 +1,12 @@
 #pragma once
 
-#include "transform.h"
-#include "velocity.h"
-#include "sprite.h"
-#include "sensor.h"
-#include "heatSource.h"
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/velocity.h>
+#include <engine/ecs/components/sprite.h>
+#include <engine/ecs/components/sensor.h>
+#include <engine/ecs/components/heatSource.h>
+
+namespace AirbotSimulator::ECS {
 #
+
+}  // namespace AirbotSimulator::ECS

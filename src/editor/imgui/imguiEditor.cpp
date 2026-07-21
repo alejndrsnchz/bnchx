@@ -1,13 +1,13 @@
-#include "../editorBackend.h"
+#include <editor/editorBackend.h>
 
-#include "../../engine/ecs/components/componentCatalog.h"
-#include "../../engine/ecs/components/heatSource.h"
-#include "../../engine/ecs/components/sensor.h"
-#include "../../engine/ecs/components/sprite.h"
-#include "../../engine/ecs/components/transform.h"
-#include "../../engine/ecs/components/velocity.h"
-#include "../../simulation/commands/commandManager.h"
-#include "../../simulation/commands/createEntity.h"
+#include <engine/ecs/components/componentCatalog.h>
+#include <engine/ecs/components/heatSource.h>
+#include <engine/ecs/components/sensor.h>
+#include <engine/ecs/components/sprite.h>
+#include <engine/ecs/components/transform.h>
+#include <engine/ecs/components/velocity.h>
+#include <simulation/commands/commandManager.h>
+#include <simulation/commands/createEntity.h>
 
 #include <array>
 #include <imgui.h>
@@ -15,24 +15,26 @@
 #include <raylib.h>
 #include <rlImGui.h>
 
+namespace AirbotSimulator::Editor {
+
 namespace {
 
 constexpr std::size_t COMPONENT_COUNT =
-    static_cast<std::size_t>(ComponentID::Count);
+    static_cast<std::size_t>(ECS::ComponentID::Count);
 
-using ComponentEditor = void (*)(World_t&, Entity_t);
-using ComponentSummary = void (*)(World_t&, Entity_t);
+using ComponentEditor = void (*)(Simulation::World_t&, ECS::Entity_t);
+using ComponentSummary = void (*)(Simulation::World_t&, ECS::Entity_t);
 
 struct VisibleComponentList {
-    std::array<ComponentID, COMPONENT_COUNT> ids{};
+    std::array<ECS::ComponentID, COMPONENT_COUNT> ids{};
     std::size_t count = 0;
 };
 
-VisibleComponentList buildVisibleComponents(World_t& world, Entity_t entity) {
+VisibleComponentList buildVisibleComponents(Simulation::World_t& world, ECS::Entity_t entity) {
     VisibleComponentList list;
-    const ComponentMask mask = world.getMask(entity);
+    const ECS::ComponentMask mask = world.getMask(entity);
 
-    for (const auto& info : componentCatalog) {
+    for (const auto& info : ECS::componentCatalog) {
         const auto index = static_cast<std::size_t>(info.id);
         if (!mask.test(index)) continue;
         list.ids[list.count++] = info.id;
@@ -41,62 +43,65 @@ VisibleComponentList buildVisibleComponents(World_t& world, Entity_t entity) {
     return list;
 }
 
-void drawTransformEditor(World_t& world, Entity_t entity) {
-    auto& transform = world.getComponent<Transform_t>(entity);
+void drawTransformEditor(Simulation::World_t& world, ECS::Entity_t entity) {
+    auto& transform = world.getComponent<ECS::Transform_t>(entity);
     ImGui::DragFloat("X", &transform.x, 1.0f, -1000.0f, 2000.0f, "%.1f");
     ImGui::DragFloat("Y", &transform.y, 1.0f, -1000.0f, 2000.0f, "%.1f");
 }
 
-void drawVelocityEditor(World_t& world, Entity_t entity) {
-    auto& velocity = world.getComponent<Velocity_t>(entity);
+void drawVelocityEditor(Simulation::World_t& world, ECS::Entity_t entity) {
+    auto& velocity = world.getComponent<ECS::Velocity_t>(entity);
     ImGui::DragFloat("X", &velocity.vx, 0.1f, -30.0f, 30.0f, "%.1f");
     ImGui::DragFloat("Y", &velocity.vy, 0.1f, -30.0f, 30.0f, "%.1f");
 }
 
-void drawSpriteEditor(World_t& world, Entity_t entity) {
-    auto& sprite = world.getComponent<Sprite_t>(entity);
+void drawSpriteEditor(Simulation::World_t& world, ECS::Entity_t entity) {
+    auto& sprite = world.getComponent<ECS::Sprite_t>(entity);
     ImGui::DragFloat("Scale", &sprite.scale, 0.1f, 0.1f, 10.0f, "%.1f");
     ImGui::Text("Texture: %u", sprite.textureID);
 }
 
-void drawHeatSourceEditor(World_t& world, Entity_t entity) {
-    auto& heatSource = world.getComponent<HeatSource_t>(entity);
-    ImGui::Checkbox("Active", &heatSource.isActive);
-    ImGui::DragFloat("Heat", &heatSource.heat, 1.0f, 0.0f, 1000.0f, "%.0f");
-    ImGui::DragFloat("Radius", &heatSource.radius, 1.0f, 0.0f, 1000.0f, "%.0f");
-    ImGui::DragFloat("Power", &heatSource.intensity, 0.1f, 0.0f, 10.0f, "%.1f");
+void drawHeatSourceEditor(Simulation::World_t& world, ECS::Entity_t entity) {
+    auto& heatSource = world.getComponent<ECS::HeatSource_t>(entity);
+    ImGui::Checkbox("Active", &heatSource.active);
+    ImGui::DragFloat("Temperature (C)", &heatSource.temperatureCelsius,
+                     1.0f, -100.0f, 2000.0f, "%.0f");
+    ImGui::DragFloat("Influence radius", &heatSource.influenceRadius,
+                     1.0f, 0.1f, 1000.0f, "%.0f");
+    ImGui::DragFloat("Falloff exponent", &heatSource.falloffExponent,
+                     0.1f, 0.1f, 8.0f, "%.1f");
 }
 
 template <typename Reading>
-void drawSensorEditor(World_t& world, Entity_t entity) {
-    const auto& sensor = world.getComponent<Sensor_t<Reading>>(entity);
+void drawSensorEditor(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& sensor = world.getComponent<ECS::Sensor_t<Reading>>(entity);
     ImGui::Text("Active: %s", sensor.active ? "true" : "false");
     ImGui::Text("Value: %.2f", sensor.data);
 }
 
-void drawTransformSummary(World_t& world, Entity_t entity) {
-    const auto& transform = world.getComponent<Transform_t>(entity);
+void drawTransformSummary(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& transform = world.getComponent<ECS::Transform_t>(entity);
     ImGui::Text("Transform: %.0f, %.0f", transform.x, transform.y);
 }
 
-void drawVelocitySummary(World_t& world, Entity_t entity) {
-    const auto& velocity = world.getComponent<Velocity_t>(entity);
+void drawVelocitySummary(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& velocity = world.getComponent<ECS::Velocity_t>(entity);
     ImGui::Text("Velocity: %+.1f, %+.1f", velocity.vx, velocity.vy);
 }
 
-void drawSpriteSummary(World_t& world, Entity_t entity) {
-    const auto& sprite = world.getComponent<Sprite_t>(entity);
+void drawSpriteSummary(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& sprite = world.getComponent<ECS::Sprite_t>(entity);
     ImGui::Text("Sprite: scale %.1f", sprite.scale);
 }
 
-void drawHeatSourceSummary(World_t& world, Entity_t entity) {
-    const auto& heatSource = world.getComponent<HeatSource_t>(entity);
-    ImGui::Text("Heat: %.0f", heatSource.heat);
+void drawHeatSourceSummary(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& heatSource = world.getComponent<ECS::HeatSource_t>(entity);
+    ImGui::Text("Source: %.0f C", heatSource.temperatureCelsius);
 }
 
 template <typename Reading>
-void drawSensorSummary(World_t& world, Entity_t entity) {
-    const auto& sensor = world.getComponent<Sensor_t<Reading>>(entity);
+void drawSensorSummary(Simulation::World_t& world, ECS::Entity_t entity) {
+    const auto& sensor = world.getComponent<ECS::Sensor_t<Reading>>(entity);
     ImGui::Text("Sensor: %.1f", sensor.data);
 }
 
@@ -105,11 +110,11 @@ constexpr std::array<ComponentEditor, COMPONENT_COUNT> COMPONENT_EDITORS = {{
     drawVelocityEditor,
     drawSpriteEditor,
     drawHeatSourceEditor,
-    drawSensorEditor<Temperature_t>,
-    drawSensorEditor<Humidity_t>,
-    drawSensorEditor<Pressure_t>,
-    drawSensorEditor<CO2_t>,
-    drawSensorEditor<CO_t>
+    drawSensorEditor<ECS::Temperature_t>,
+    drawSensorEditor<ECS::Humidity_t>,
+    drawSensorEditor<ECS::Pressure_t>,
+    drawSensorEditor<ECS::CO2_t>,
+    drawSensorEditor<ECS::CO_t>
 }};
 
 constexpr std::array<ComponentSummary, COMPONENT_COUNT> COMPONENT_SUMMARIES = {{
@@ -117,11 +122,11 @@ constexpr std::array<ComponentSummary, COMPONENT_COUNT> COMPONENT_SUMMARIES = {{
     drawVelocitySummary,
     drawSpriteSummary,
     drawHeatSourceSummary,
-    drawSensorSummary<Temperature_t>,
-    drawSensorSummary<Humidity_t>,
-    drawSensorSummary<Pressure_t>,
-    drawSensorSummary<CO2_t>,
-    drawSensorSummary<CO_t>
+    drawSensorSummary<ECS::Temperature_t>,
+    drawSensorSummary<ECS::Humidity_t>,
+    drawSensorSummary<ECS::Pressure_t>,
+    drawSensorSummary<ECS::CO2_t>,
+    drawSensorSummary<ECS::CO_t>
 }};
 
 void beginFixedPanel(const char* name, Rectangle bounds) {
@@ -141,18 +146,18 @@ public:
     ImGuiEditorBackend();
     ~ImGuiEditorBackend() override;
 
-    void update(World_t& world, Layout_t layout) override;
+    void update(Simulation::World_t& world, Layout_t layout) override;
 
 private:
-    void updateSceneInput(World_t& world, Layout_t layout);
+    void updateSceneInput(Simulation::World_t& world, Layout_t layout);
     void drawMenuBar();
-    void drawHierarchy(World_t& world, Layout_t layout);
+    void drawHierarchy(Simulation::World_t& world, Layout_t layout);
     void drawSceneOverlay(Layout_t layout);
-    void drawInspector(World_t& world, Layout_t layout);
+    void drawInspector(Simulation::World_t& world, Layout_t layout);
     void drawLog(Layout_t layout);
 
-    Entity_t selected = 0;
-    CommandManager_t commandManager;
+    ECS::Entity_t selected = 0;
+    Simulation::CommandManager_t commandManager;
 };
 
 ImGuiEditorBackend::ImGuiEditorBackend() {
@@ -166,7 +171,7 @@ ImGuiEditorBackend::~ImGuiEditorBackend() {
     rlImGuiShutdown();
 }
 
-void ImGuiEditorBackend::updateSceneInput(World_t& world, Layout_t layout) {
+void ImGuiEditorBackend::updateSceneInput(Simulation::World_t& world, Layout_t layout) {
     const ImGuiIO& io = ImGui::GetIO();
     const Vector2 mouse = GetMousePosition();
     if (io.WantCaptureMouse || !CheckCollisionPointRec(mouse, layout.viewport)) {
@@ -174,11 +179,11 @@ void ImGuiEditorBackend::updateSceneInput(World_t& world, Layout_t layout) {
     }
 
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
-        Entity_t newSelected = 0;
-        world.each<Transform_t>([&](Entity_t entity, Transform_t& transform) {
-            if (!world.hasComponent<Sprite_t>(entity)) return;
+        ECS::Entity_t newSelected = 0;
+        world.each<ECS::Transform_t>([&](ECS::Entity_t entity, ECS::Transform_t& transform) {
+            if (!world.hasComponent<ECS::Sprite_t>(entity)) return;
 
-            const auto& sprite = world.getComponent<Sprite_t>(entity);
+            const auto& sprite = world.getComponent<ECS::Sprite_t>(entity);
             const float width = 32.0f * sprite.scale;
             const float height = 32.0f * sprite.scale;
             const Rectangle bounds = {
@@ -195,7 +200,7 @@ void ImGuiEditorBackend::updateSceneInput(World_t& world, Layout_t layout) {
     }
 
     if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
-        auto command = std::make_unique<CreateEntityCommand>();
+        auto command = std::make_unique<Simulation::CreateEntityCommand>();
         command->position = {mouse.x, mouse.y};
         commandManager.execute(world, std::move(command));
     }
@@ -238,10 +243,10 @@ void ImGuiEditorBackend::drawMenuBar() {
     ImGui::EndMainMenuBar();
 }
 
-void ImGuiEditorBackend::drawHierarchy(World_t& world, Layout_t layout) {
+void ImGuiEditorBackend::drawHierarchy(Simulation::World_t& world, Layout_t layout) {
     beginFixedPanel("Hierarchy", layout.hierarchy);
 
-    world.each<Transform_t>([&](Entity_t entity, Transform_t&) {
+    world.each<ECS::Transform_t>([&](ECS::Entity_t entity, ECS::Transform_t&) {
         const bool isSelected = selected == entity;
         if (ImGui::Selectable(TextFormat("Entity %u", entity), isSelected)) {
             selected = entity;
@@ -269,7 +274,7 @@ void ImGuiEditorBackend::drawSceneOverlay(Layout_t layout) {
     ImGui::End();
 }
 
-void ImGuiEditorBackend::drawInspector(World_t& world, Layout_t layout) {
+void ImGuiEditorBackend::drawInspector(Simulation::World_t& world, Layout_t layout) {
     beginFixedPanel("Inspector", layout.inspector);
 
     if (selected == 0) {
@@ -283,8 +288,8 @@ void ImGuiEditorBackend::drawInspector(World_t& world, Layout_t layout) {
 
     const VisibleComponentList components =
         buildVisibleComponents(world, selected);
-    const ComponentMask mask = world.getMask(selected);
-    for (const auto& info : componentCatalog) {
+    const ECS::ComponentMask mask = world.getMask(selected);
+    for (const auto& info : ECS::componentCatalog) {
         const auto index = static_cast<std::size_t>(info.id);
         if (!mask.test(index)) continue;
         COMPONENT_SUMMARIES[index](world, selected);
@@ -292,9 +297,9 @@ void ImGuiEditorBackend::drawInspector(World_t& world, Layout_t layout) {
 
     ImGui::SeparatorText("Components");
     for (std::size_t i = 0; i < components.count; ++i) {
-        const ComponentID component = components.ids[i];
+        const ECS::ComponentID component = components.ids[i];
         const auto index = static_cast<std::size_t>(component);
-        const ComponentInfo& info = world.getComponentInfo(component);
+        const ECS::ComponentInfo& info = world.getComponentInfo(component);
 
         if (!ImGui::CollapsingHeader(info.name.data())) continue;
 
@@ -314,7 +319,7 @@ void ImGuiEditorBackend::drawLog(Layout_t layout) {
     ImGui::End();
 }
 
-void ImGuiEditorBackend::update(World_t& world, Layout_t layout) {
+void ImGuiEditorBackend::update(Simulation::World_t& world, Layout_t layout) {
     rlImGuiBegin();
 
     updateSceneInput(world, layout);
@@ -332,3 +337,5 @@ void ImGuiEditorBackend::update(World_t& world, Layout_t layout) {
 std::unique_ptr<IEditorBackend> createEditorBackend() {
     return std::make_unique<ImGuiEditorBackend>();
 }
+
+}  // namespace AirbotSimulator::Editor
