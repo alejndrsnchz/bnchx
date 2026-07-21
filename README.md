@@ -35,7 +35,7 @@ chmod +x run.sh
 ```
 
 On run should look like:
-![simulator.png](screenshots/simulator.png)
+![simulator.png](screenshots/Simulator.png)
 
 ## There are 3 main modules living on this project
 ## 1. Core
