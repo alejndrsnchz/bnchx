@@ -22,14 +22,6 @@ build() {
     cmake --build --preset dev
     echo "Done"
 }
-build-imgui() {
-    echo "Building the project..."
-    cd "$ROOT_DIR"
-    cmake --preset dev-imgui
-    link_compile_commands
-    cmake --build --preset dev-imgui
-    echo "Done"
-}
 
 remake() {
     echo "Clean-building the project..."
@@ -63,9 +55,6 @@ case "${1:-}" in
         ;;
     run)
         run
-        ;;
-    build-imgui)
-                build-imgui
         ;;
     *)
         usage
