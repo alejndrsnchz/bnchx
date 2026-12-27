@@ -9,6 +9,9 @@
 
 #include <raylib.h>
 #include <filesystem>
+#if SIMENGINE_WITH_EDITOR
+#include <optional>
+#endif
 
 int main() {
     namespace Render = AirbotSimulator::Render;
@@ -35,7 +38,7 @@ int main() {
     simulation.init();
 
 #if SIMENGINE_WITH_EDITOR
-    Editor::Editor_t editor;
+    std::optional<Editor::Editor_t> editor{std::in_place};
 #endif
 
     while (!WindowShouldClose()) {
@@ -59,13 +62,16 @@ int main() {
         renderer.draw(simulation.getWorld(), viewport);
 
 #if SIMENGINE_WITH_EDITOR
-        editor.update(simulation.getWorld(), layout);
+        editor->update(simulation.getWorld(), layout);
 #endif
 
         EndDrawing();
     }
 
     simulation.shutdown();
+#if SIMENGINE_WITH_EDITOR
+    editor.reset();
+#endif
     resources.unload();
     CloseWindow();
 

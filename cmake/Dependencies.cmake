@@ -57,25 +57,4 @@ if(NOT SIMENGINE_BUILD_EDITOR)
     return()
 endif()
 
-if(SIMENGINE_EDITOR_BACKEND_NORMALIZED STREQUAL "imgui")
-    include(${CMAKE_CURRENT_LIST_DIR}/DearImGui.cmake)
-elseif(SIMENGINE_EDITOR_BACKEND_NORMALIZED STREQUAL "raygui")
-    if(SIMENGINE_DEPENDENCY_MODE_NORMALIZED STREQUAL "FETCH")
-        FetchContent_Declare(
-            raygui_source
-            GIT_REPOSITORY https://github.com/raysan5/raygui.git
-            GIT_TAG 4.0
-            GIT_SHALLOW TRUE
-            UPDATE_DISCONNECTED TRUE
-        )
-        FetchContent_MakeAvailable(raygui_source)
-        set(SIMENGINE_RAYGUI_INCLUDE_DIR "${raygui_source_SOURCE_DIR}/src")
-    else()
-        find_path(SIMENGINE_RAYGUI_INCLUDE_DIR raygui.h REQUIRED)
-    endif()
-
-    add_library(raygui INTERFACE)
-    target_include_directories(raygui INTERFACE "${SIMENGINE_RAYGUI_INCLUDE_DIR}")
-else()
-    message(FATAL_ERROR "Unsupported SIMENGINE_EDITOR_BACKEND: ${SIMENGINE_EDITOR_BACKEND}")
-endif()
+include(${CMAKE_CURRENT_LIST_DIR}/DearImGui.cmake)

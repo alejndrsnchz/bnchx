@@ -52,18 +52,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "SIMENGINE_BUILD_EDITOR": "ON",
-        "SIMENGINE_BUILD_APP": "ON",
-        "SIMENGINE_EDITOR_BACKEND": "imgui"
-      }
-    },
-    {
-      "name": "dev-raygui",
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "SIMENGINE_BUILD_EDITOR": "ON",
-        "SIMENGINE_BUILD_APP": "ON",
-        "SIMENGINE_EDITOR_BACKEND": "raygui"
+        "SIMENGINE_BUILD_APP": "ON"
       }
     },
     {
@@ -108,10 +97,6 @@
     {
       "name": "dev",
       "configurePreset": "dev"
-    },
-    {
-      "name": "dev-raygui",
-      "configurePreset": "dev-raygui"
     },
     {
       "name": "runtime",

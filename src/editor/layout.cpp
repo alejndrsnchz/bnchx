@@ -1,5 +1,5 @@
 #include <editor/layout.h>
-#include <editor/raygui/UI/uiStyle.h>
+#include <editor/uiStyle.h>
 
 #include <algorithm>
 

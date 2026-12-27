@@ -305,7 +305,9 @@ void ImGuiEditorBackend::drawInspector(Simulation::World_t& world, Layout_t layo
 
         const bool enabled = info.editable;
         if (!enabled) ImGui::BeginDisabled();
+        ImGui::PushID(static_cast<int>(index));
         COMPONENT_EDITORS[index](world, selected);
+        ImGui::PopID();
         if (!enabled) ImGui::EndDisabled();
     }
 

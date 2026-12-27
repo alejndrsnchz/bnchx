@@ -18,12 +18,10 @@ option(SIMENGINE_ENABLE_ASAN "Enable AddressSanitizer" OFF)
 option(SIMENGINE_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
 option(SIMENGINE_BUILD_EDITOR "Build editor module" ON)
 option(SIMENGINE_BUILD_APP "Build main app" ON)
+include(CTest)
 set(SIMENGINE_DEPENDENCY_MODE "FETCH" CACHE STRING
     "Dependency provider: FETCH or SYSTEM")
 set_property(CACHE SIMENGINE_DEPENDENCY_MODE PROPERTY STRINGS FETCH SYSTEM)
-set(SIMENGINE_EDITOR_BACKEND "imgui" CACHE STRING "Editor backend: raygui or imgui")
-set_property(CACHE SIMENGINE_EDITOR_BACKEND PROPERTY STRINGS raygui imgui)
-string(TOLOWER "${SIMENGINE_EDITOR_BACKEND}" SIMENGINE_EDITOR_BACKEND_NORMALIZED)
 string(TOUPPER "${SIMENGINE_DEPENDENCY_MODE}" SIMENGINE_DEPENDENCY_MODE_NORMALIZED)
 
 # -----------------------
@@ -73,3 +71,7 @@ include(cmake/Dependencies.cmake)
 # Subdirectories
 # -----------------------
 add_subdirectory(src)
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

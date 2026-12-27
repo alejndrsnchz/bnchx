@@ -54,7 +54,11 @@ struct Registry_t {
 
         constexpr std::size_t id = componentID<T>();
         auto& storage = getOrCreateStorage<T>();
-        storage.add(entity, component);
+        if (storage.has(entity)) {
+            storage.get(entity) = component;
+        } else {
+            storage.add(entity, component);
+        }
 
         masks[entity].set(id);
     }

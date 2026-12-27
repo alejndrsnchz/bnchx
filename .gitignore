@@ -26,7 +26,6 @@ compile_commands.json
 # Runtime/editor local state
 imgui.ini
 imgui_log.txt
-raygui.ini
 
 # Local IDE/editor files
 .vscode/

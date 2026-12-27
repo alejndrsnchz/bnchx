@@ -46,9 +46,7 @@ Core is where the main engine lives, and contains:
 - Render
 
 ## 2. Editor
-Editor is the tool used to visually interact with the ECS, it allows easy manipulation of ECS API, (through the public World API). At this moment there are 2 implementations.
 - Imgui (The default editor, pending refactorization)
-- Raygui (Optional but due to migration to imgui its no longer maintained)
 
 ## 3. Simulation
 Simulation represents the application domain. It owns the World abstraction, orchestrates the systems pipeline and exposes a safe public API over the underlying ECS.
