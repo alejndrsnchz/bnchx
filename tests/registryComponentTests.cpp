@@ -5,7 +5,7 @@
 #include <cstddef>
 
 int main() {
-    using namespace AirbotSimulator::ECS;
+    using namespace bnchx::ECS;
 
     Registry_t registry;
     const Entity_t entity = registry.createEntity();

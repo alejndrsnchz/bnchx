@@ -1,7 +1,7 @@
 #pragma once
 #include <simulation/commands/icommand.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct CreateEntityCommand : ICommand {
     inline void execute(World_t& world) override{
@@ -13,4 +13,4 @@ struct CreateEntityCommand : ICommand {
     Core::Vect2_t position;
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

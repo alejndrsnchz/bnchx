@@ -1,7 +1,7 @@
 #include <editor/editor.h>
 #include <editor/editorBackend.h>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 Editor_t::Editor_t()
     : backend(createEditorBackend()) {
@@ -13,4 +13,4 @@ void Editor_t::update(Simulation::World_t& world, Layout_t layout) {
     backend->update(world, layout);
 }
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

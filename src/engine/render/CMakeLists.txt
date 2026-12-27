@@ -13,4 +13,4 @@ target_link_libraries(engine_render
         raylib
 )
 
-simengine_configure_target(engine_render)
+bnchx_configure_target(engine_render)

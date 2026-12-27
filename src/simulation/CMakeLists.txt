@@ -15,9 +15,9 @@ target_link_libraries(simulation
         engine_ecs
 )
 
-simengine_configure_target(simulation)
+bnchx_configure_target(simulation)
 
-if(SIMENGINE_BUILD_EDITOR)
+if(BNCHX_BUILD_EDITOR)
     add_library(commands
         commands/commandManager.cpp
     )
@@ -30,5 +30,5 @@ if(SIMENGINE_BUILD_EDITOR)
         PUBLIC simulation
     )
 
-    simengine_configure_target(commands)
+    bnchx_configure_target(commands)
 endif()

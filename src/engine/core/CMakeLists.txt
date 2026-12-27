@@ -6,4 +6,4 @@ target_include_directories(engine_core
     PUBLIC ${PROJECT_SOURCE_DIR}/src
 )
 
-simengine_configure_target(engine_core)
+bnchx_configure_target(engine_core)

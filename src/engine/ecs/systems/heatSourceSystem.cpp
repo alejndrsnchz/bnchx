@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 void heatSourceSystem(Simulation::World_t& world, float /*dt*/) {
     world.each<Sensor_t<Temperature_t>>([&](Entity_t e, Sensor_t<Temperature_t>& sensor) {
@@ -44,4 +44,4 @@ void heatSourceSystem(Simulation::World_t& world, float /*dt*/) {
     });
 }
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

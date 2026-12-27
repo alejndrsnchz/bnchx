@@ -3,7 +3,7 @@
 #include <functional>
 #include <any>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct AddComponentCommand : ICommand {
     ECS::Entity_t entity;
@@ -15,4 +15,4 @@ struct AddComponentCommand : ICommand {
     }
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

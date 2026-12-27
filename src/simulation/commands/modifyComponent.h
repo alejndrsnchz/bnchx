@@ -3,7 +3,7 @@
 #include <functional>
 #include <any>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 
 struct ModifyComponentCommand : ICommand {
@@ -19,4 +19,4 @@ struct ModifyComponentCommand : ICommand {
     }
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

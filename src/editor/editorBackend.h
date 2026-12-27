@@ -5,7 +5,7 @@
 
 #include <memory>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 struct IEditorBackend {
     virtual ~IEditorBackend() = default;
@@ -14,4 +14,4 @@ struct IEditorBackend {
 
 std::unique_ptr<IEditorBackend> createEditorBackend();
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

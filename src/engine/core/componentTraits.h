@@ -2,7 +2,7 @@
 #include <cstddef>
 #include <string_view>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 enum class ComponentID : std::size_t {
     Transform,
@@ -32,4 +32,4 @@ struct ComponentTraitsBase {
     static constexpr bool editable = true;
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

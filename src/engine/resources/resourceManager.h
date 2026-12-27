@@ -4,7 +4,7 @@
 #include <vector>
 #include <cstdint>
 
-namespace AirbotSimulator::Render {
+namespace bnchx::Render {
 
 struct ResourceManager_t{
     void init(std::vector<std::string> paths);
@@ -14,4 +14,4 @@ struct ResourceManager_t{
     void unload();
 };
 
-}  // namespace AirbotSimulator::Render
+}  // namespace bnchx::Render

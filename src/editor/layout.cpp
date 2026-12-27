@@ -3,7 +3,7 @@
 
 #include <algorithm>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 Layout_t Layout_t::compute() {
     const float sw = static_cast<float>(GetScreenWidth());
@@ -65,4 +65,4 @@ Layout_t Layout_t::compute() {
     };
 }
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

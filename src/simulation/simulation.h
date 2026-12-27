@@ -2,7 +2,7 @@
 #include <simulation/world.h>
 #include <simulation/pipeline.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct Simulation_t {
     void init();
@@ -15,4 +15,4 @@ private:
     SystemPipeline_t systems;
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

@@ -1,7 +1,7 @@
 #include <engine/ecs/systems/sensorsSystem.h>
 #include <simulation/world.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 template <typename T>
 void updateSensor(Simulation::World_t& world) {
@@ -19,4 +19,4 @@ void sensorsSystem(Simulation::World_t& world, float /*dt*/) {
     updateSensor<Pressure_t>(world);
 }
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

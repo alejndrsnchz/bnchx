@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 using Entity_t = uint32_t;
 
@@ -22,4 +22,4 @@ inline Entity_t makeEntity(uint32_t index, uint32_t generation) {
     return (generation << ENTITY_INDEX_BITS) | index;
 }
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

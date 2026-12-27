@@ -1,7 +1,7 @@
-set(SIMENGINE_IMGUI_SOURCE_DIR "" CACHE PATH "Existing Dear ImGui source directory")
-set(SIMENGINE_RLIMGUI_SOURCE_DIR "" CACHE PATH "Existing rlImGui source directory")
+set(BNCHX_IMGUI_SOURCE_DIR "" CACHE PATH "Existing Dear ImGui source directory")
+set(BNCHX_RLIMGUI_SOURCE_DIR "" CACHE PATH "Existing rlImGui source directory")
 
-if(SIMENGINE_DEPENDENCY_MODE_NORMALIZED STREQUAL "SYSTEM")
+if(BNCHX_DEPENDENCY_MODE_NORMALIZED STREQUAL "SYSTEM")
     find_package(imgui CONFIG REQUIRED)
     find_package(rlimgui CONFIG REQUIRED)
 
@@ -18,8 +18,8 @@ if(SIMENGINE_DEPENDENCY_MODE_NORMALIZED STREQUAL "SYSTEM")
     return()
 endif()
 
-if(SIMENGINE_IMGUI_SOURCE_DIR)
-    set(imgui_SOURCE_DIR "${SIMENGINE_IMGUI_SOURCE_DIR}")
+if(BNCHX_IMGUI_SOURCE_DIR)
+    set(imgui_SOURCE_DIR "${BNCHX_IMGUI_SOURCE_DIR}")
 else()
     FetchContent_Declare(
         imgui
@@ -31,8 +31,8 @@ else()
     FetchContent_MakeAvailable(imgui)
 endif()
 
-if(SIMENGINE_RLIMGUI_SOURCE_DIR)
-    set(rlimgui_SOURCE_DIR "${SIMENGINE_RLIMGUI_SOURCE_DIR}")
+if(BNCHX_RLIMGUI_SOURCE_DIR)
+    set(rlimgui_SOURCE_DIR "${BNCHX_RLIMGUI_SOURCE_DIR}")
 else()
     FetchContent_Declare(
         rlimgui

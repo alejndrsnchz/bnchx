@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(simengine LANGUAGES C CXX)
+project(bnchx LANGUAGES C CXX)
 
 # -----------------------
 # Global output / tooling
@@ -14,15 +14,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # -----------------------
 # Project options
 # -----------------------
-option(SIMENGINE_ENABLE_ASAN "Enable AddressSanitizer" OFF)
-option(SIMENGINE_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
-option(SIMENGINE_BUILD_EDITOR "Build editor module" ON)
-option(SIMENGINE_BUILD_APP "Build main app" ON)
+option(BNCHX_ENABLE_ASAN "Enable AddressSanitizer" OFF)
+option(BNCHX_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
+option(BNCHX_BUILD_EDITOR "Build editor module" ON)
+option(BNCHX_BUILD_APP "Build main app" ON)
 include(CTest)
-set(SIMENGINE_DEPENDENCY_MODE "FETCH" CACHE STRING
+set(BNCHX_DEPENDENCY_MODE "FETCH" CACHE STRING
     "Dependency provider: FETCH or SYSTEM")
-set_property(CACHE SIMENGINE_DEPENDENCY_MODE PROPERTY STRINGS FETCH SYSTEM)
-string(TOUPPER "${SIMENGINE_DEPENDENCY_MODE}" SIMENGINE_DEPENDENCY_MODE_NORMALIZED)
+set_property(CACHE BNCHX_DEPENDENCY_MODE PROPERTY STRINGS FETCH SYSTEM)
+string(TOUPPER "${BNCHX_DEPENDENCY_MODE}" BNCHX_DEPENDENCY_MODE_NORMALIZED)
 
 # -----------------------
 # Global compile config
@@ -36,7 +36,7 @@ target_compile_options(engine_warnings INTERFACE
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
 )
 
-function(simengine_configure_target target)
+function(bnchx_configure_target target)
     target_link_libraries(${target}
         PRIVATE
             engine_options
@@ -44,7 +44,7 @@ function(simengine_configure_target target)
     )
 endfunction()
 
-if(SIMENGINE_ENABLE_ASAN)
+if(BNCHX_ENABLE_ASAN)
     target_compile_options(engine_options INTERFACE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-fsanitize=address -fno-omit-frame-pointer>
     )
@@ -53,7 +53,7 @@ if(SIMENGINE_ENABLE_ASAN)
     )
 endif()
 
-if(SIMENGINE_ENABLE_UBSAN)
+if(BNCHX_ENABLE_UBSAN)
     target_compile_options(engine_options INTERFACE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-fsanitize=undefined>
     )

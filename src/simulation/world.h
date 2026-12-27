@@ -2,7 +2,7 @@
 #include <engine/core/registry.h>
 #include <engine/core/mathTypes.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct WorldSettings_t {
     float gravity    = -9.8f;
@@ -52,4 +52,4 @@ private:
     WorldSettings_t settings;
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

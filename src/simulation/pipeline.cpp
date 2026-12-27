@@ -3,7 +3,7 @@
 #include <engine/ecs/systems/sensorsSystem.h>
 #include <engine/ecs/systems/heatSourceSystem.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 
 void SystemPipeline_t::update(World_t& world, float dt) {
@@ -12,4 +12,4 @@ void SystemPipeline_t::update(World_t& world, float dt) {
     ECS::heatSourceSystem(world, dt);
 }
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

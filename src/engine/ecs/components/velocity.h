@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/core/componentTraits.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 struct Velocity_t {
     float vx, vy;
@@ -13,4 +13,4 @@ struct ComponentTraits<Velocity_t>
     static constexpr std::string_view name = "Velocity";
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 struct UIStyle_t {
     float topBarHeight = 22.0f;
@@ -38,4 +38,4 @@ struct UIStyle_t {
 
 inline constexpr UIStyle_t UI_STYLE{};
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

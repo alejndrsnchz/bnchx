@@ -1,7 +1,6 @@
-# Airbot Simulator
-Airbot is a modular robotics simulation environment, designed to develop and test the airbot project without requiring the physical hardware.
-The project originally started after I temporarily lost access to the Arduino-based robot, allowing development of the software stack to continue
-while also serving as a platform to experiment with software architecture and engine design.
+# bnchx
+bnchx is a modular robotics simulation environment for developing and testing robot software without physical hardware.
+Airbot, an Arduino-based robot, is the current example platform.
 
 ## Requirements
 
@@ -13,7 +12,7 @@ while also serving as a platform to experiment with software architecture and en
 Currently developed and tested on a Archlinux environment. Windows support is expected but has not been fully tested and validated yet (quick test on Clion).
 
 ### Cloning repo
-`git clone --recursive https://github.com/alejndrsnchz/AirbotSimulator`
+`git clone --recursive https://github.com/alejndrsnchz/bnchx`
 
 ## Usage
 You could build it in two different ways
@@ -67,8 +66,8 @@ Simulation represents the application domain. It owns the World abstraction, orc
 - Decouple simulation from rendering
 - Keep the ECS renderer-agnostic
 - Provide an editor for inspecting and modifying entities
-- Simulate the Airbot robotics platform without physical hardware
-- Provide a development environment for Airbot without physical hardware.
+- Simulate robotics platforms without physical hardware, using Airbot as an example
+- Provide a hardware-independent robot software development environment.
 ## Project Status
 
 The project is under active development.

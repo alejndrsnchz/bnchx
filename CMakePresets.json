@@ -13,7 +13,7 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "SIMENGINE_DEPENDENCY_MODE": "FETCH"
+        "BNCHX_DEPENDENCY_MODE": "FETCH"
       }
     },
     {
@@ -21,7 +21,7 @@
       "hidden": true,
       "inherits": "base",
       "cacheVariables": {
-        "SIMENGINE_DEPENDENCY_MODE": "SYSTEM"
+        "BNCHX_DEPENDENCY_MODE": "SYSTEM"
       }
     },
     {
@@ -43,7 +43,7 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SIMENGINE_ENABLE_ASAN": "ON"
+        "BNCHX_ENABLE_ASAN": "ON"
       }
     },
     {
@@ -51,8 +51,8 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SIMENGINE_BUILD_EDITOR": "ON",
-        "SIMENGINE_BUILD_APP": "ON"
+        "BNCHX_BUILD_EDITOR": "ON",
+        "BNCHX_BUILD_APP": "ON"
       }
     },
     {
@@ -60,8 +60,8 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SIMENGINE_BUILD_EDITOR": "OFF",
-        "SIMENGINE_BUILD_APP": "ON"
+        "BNCHX_BUILD_EDITOR": "OFF",
+        "BNCHX_BUILD_APP": "ON"
       }
     },
     {
@@ -76,8 +76,8 @@
       },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SIMENGINE_BUILD_EDITOR": "OFF",
-        "SIMENGINE_BUILD_APP": "ON"
+        "BNCHX_BUILD_EDITOR": "OFF",
+        "BNCHX_BUILD_APP": "ON"
       }
     }
   ],

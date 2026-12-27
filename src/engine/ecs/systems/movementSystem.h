@@ -1,8 +1,8 @@
 #pragma once
 #include <simulation/world.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 void movementSystem(Simulation::World_t& world, float delta);
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

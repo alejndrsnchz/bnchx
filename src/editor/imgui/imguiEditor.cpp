@@ -15,7 +15,7 @@
 #include <raylib.h>
 #include <rlImGui.h>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 namespace {
 
@@ -340,4 +340,4 @@ std::unique_ptr<IEditorBackend> createEditorBackend() {
     return std::make_unique<ImGuiEditorBackend>();
 }
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

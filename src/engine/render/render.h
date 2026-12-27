@@ -2,7 +2,7 @@
 #include <simulation/world.h>
 #include <raylib.h>
 
-namespace AirbotSimulator::Render {
+namespace bnchx::Render {
 
 struct ResourceManager_t;
 
@@ -15,4 +15,4 @@ private:
     ResourceManager_t& resources;
 };
 
-}  // namespace AirbotSimulator::Render
+}  // namespace bnchx::Render

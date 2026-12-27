@@ -8,4 +8,4 @@ target_link_libraries(engine_resources
     PUBLIC raylib
 )
 
-simengine_configure_target(engine_resources)
+bnchx_configure_target(engine_resources)

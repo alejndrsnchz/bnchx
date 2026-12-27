@@ -2,7 +2,7 @@
 #include <engine/ecs/entity.h>
 #include <vector>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 
 struct IComponentStorage {
@@ -56,4 +56,4 @@ struct componentStorage_t : IComponentStorage {
     }
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

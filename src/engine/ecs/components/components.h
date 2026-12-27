@@ -6,7 +6,7 @@
 #include <engine/ecs/components/sensor.h>
 #include <engine/ecs/components/heatSource.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 #
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

@@ -2,7 +2,7 @@
 #include <engine/core/componentTraits.h>
 #include <cstdint>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 struct Sprite_t {
     uint32_t textureID;
@@ -18,4 +18,4 @@ struct ComponentTraits<Sprite_t>
     static constexpr std::string_view name = "Sprite";
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

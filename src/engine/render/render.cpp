@@ -4,7 +4,7 @@
 #include <engine/ecs/components/transform.h>
 #include <engine/ecs/components/sprite.h>
 
-namespace AirbotSimulator::Render {
+namespace bnchx::Render {
 
 RenderSystem_t::RenderSystem_t(ResourceManager_t& resources)
     : resources(resources) {
@@ -25,4 +25,4 @@ void RenderSystem_t::draw(Simulation::World_t& world, Rectangle viewport) {
     EndScissorMode();
 }
 
-}  // namespace AirbotSimulator::Render
+}  // namespace bnchx::Render

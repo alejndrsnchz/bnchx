@@ -1,6 +1,6 @@
 #pragma once
 
-namespace AirbotSimulator::Core {
+namespace bnchx::Core {
 
 struct Vect2_t {
     float x = 0.0f;
@@ -14,4 +14,4 @@ struct Bound_t {
     float height = 0.0f;
 };
 
-}  // namespace AirbotSimulator::Core
+}  // namespace bnchx::Core

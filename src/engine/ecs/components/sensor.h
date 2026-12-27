@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/core/componentTraits.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 struct Temperature_t { float value; };
 struct Humidity_t    { float value; };
@@ -50,4 +50,4 @@ struct ComponentTraits<Sensor_t<CO_t>>
     static constexpr bool editable = false;
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

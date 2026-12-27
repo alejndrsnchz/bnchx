@@ -1,5 +1,5 @@
 #include <engine/core/componentStorage.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

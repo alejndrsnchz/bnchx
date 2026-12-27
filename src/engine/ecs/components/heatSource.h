@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/core/componentTraits.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 struct HeatSource_t {
     bool active = true;
@@ -16,4 +16,4 @@ struct ComponentTraits<HeatSource_t>
     static constexpr std::string_view name = "Heat Source";
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

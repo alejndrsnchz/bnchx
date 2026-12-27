@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/core/componentTraits.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 struct Transform_t {
     float x, y;
@@ -13,4 +13,4 @@ struct ComponentTraits<Transform_t>
     static constexpr std::string_view name = "Transform";
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

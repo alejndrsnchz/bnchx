@@ -10,7 +10,7 @@
 #include <memory>
 #include <vector>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 inline constexpr std::size_t MAX_COMPONENTS = 64;
 using ComponentMask = std::bitset<MAX_COMPONENTS>;
@@ -141,4 +141,4 @@ private:
     Entity_t nextID = 0;
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

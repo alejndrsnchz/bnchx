@@ -4,7 +4,7 @@
 #include <simulation/world.h>
 #include <simulation/commands/icommand.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct CommandManager_t {
     void execute(World_t& world, std::unique_ptr<ICommand> cmd);
@@ -12,4 +12,4 @@ private:
     std::vector<std::unique_ptr<ICommand>> history;
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

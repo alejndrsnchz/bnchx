@@ -16,11 +16,11 @@ target_link_libraries(simulator
         raylib
 )
 
-if(SIMENGINE_BUILD_EDITOR)
+if(BNCHX_BUILD_EDITOR)
     target_link_libraries(simulator PRIVATE editor)
-    target_compile_definitions(simulator PRIVATE SIMENGINE_WITH_EDITOR=1)
+    target_compile_definitions(simulator PRIVATE BNCHX_WITH_EDITOR=1)
 else()
-    target_compile_definitions(simulator PRIVATE SIMENGINE_WITH_EDITOR=0)
+    target_compile_definitions(simulator PRIVATE BNCHX_WITH_EDITOR=0)
 endif()
 
-simengine_configure_target(simulator)
+bnchx_configure_target(simulator)

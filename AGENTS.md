@@ -1,8 +1,8 @@
 # AGENTS.md
 
 ## Project
-Airbot Simulator: a C++20 simulator (raylib + Dear ImGui) used to develop and test the
-software of Airbot, an Arduino-based robot, without the physical hardware.
+bnchx: a C++20 simulator (raylib + Dear ImGui) for developing and testing robot software
+without physical hardware. Airbot, an Arduino-based robot, is the example platform.
 
 ## Build and run
 Developed on Linux (Arch) and WSL. Requires CMake >= 3.20, Ninja, Git and X11/OpenGL dev packages.
@@ -28,7 +28,7 @@ AddressSanitizer: `cmake --preset asan && cmake --build --preset asan`
   dependency. Do not add new cases; fix it only when the task asks.
 
 ## Code conventions
-- Namespaces: `AirbotSimulator::<Module>`.
+- Namespaces: `bnchx::<Module>`.
 - Types end in `_t`; functions and variables use camelCase; file names use camelCase.
 - Includes are relative to `src/`: `#include <engine/core/registry.h>`.
 - Each module has its own CMake target. Declare the dependencies it actually uses.

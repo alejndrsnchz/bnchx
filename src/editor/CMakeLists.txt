@@ -16,4 +16,4 @@ target_link_libraries(editor
         rlimgui
 )
 
-simengine_configure_target(editor)
+bnchx_configure_target(editor)

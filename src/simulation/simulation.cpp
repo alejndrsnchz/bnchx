@@ -1,6 +1,6 @@
 #include <simulation/simulation.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 void Simulation_t::init() {
     world = World_t{};
@@ -19,4 +19,4 @@ World_t& Simulation_t::getWorld() {
 void Simulation_t::shutdown() {
 }
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

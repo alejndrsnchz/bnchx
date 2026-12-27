@@ -12,4 +12,4 @@ target_link_libraries(engine_ecs
     PUBLIC engine_core
 )
 
-simengine_configure_target(engine_ecs)
+bnchx_configure_target(engine_ecs)

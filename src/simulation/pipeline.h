@@ -1,10 +1,10 @@
 #pragma once
 #include <simulation/world.h>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 struct SystemPipeline_t {
     void update(World_t& world, float dt);
 };
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

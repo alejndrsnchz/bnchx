@@ -2,7 +2,7 @@
  
 #include <raylib.h>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 struct Layout_t {
     Rectangle topBar;
@@ -14,4 +14,4 @@ struct Layout_t {
     static Layout_t compute();
 };
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

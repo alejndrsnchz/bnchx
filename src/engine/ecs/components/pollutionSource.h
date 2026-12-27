@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/core/componentTraits.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 
 template <typename T>
@@ -14,4 +14,4 @@ struct PollutionSource_t{
 
 };
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

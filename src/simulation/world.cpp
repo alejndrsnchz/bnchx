@@ -4,7 +4,7 @@
 
 #include <cassert>
 
-namespace AirbotSimulator::Simulation {
+namespace bnchx::Simulation {
 
 ECS::Entity_t World_t::createEntity() {
     ECS::Entity_t entity = ecs.createEntity();
@@ -45,4 +45,4 @@ ECS::Entity_t World_t::createHeatSource(Core::Vect2_t position) {
     return entity;
 }
 
-}  // namespace AirbotSimulator::Simulation
+}  // namespace bnchx::Simulation

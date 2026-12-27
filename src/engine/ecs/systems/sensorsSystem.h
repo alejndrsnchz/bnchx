@@ -2,7 +2,7 @@
 #include <simulation/world.h>
 #include <engine/ecs/components/sensor.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 
 
@@ -17,4 +17,4 @@ template <> inline float getWorldValue<CO_t>(const Simulation::WorldSettings_t& 
 template <> inline float getWorldValue<Humidity_t>(const Simulation::WorldSettings_t& s)    { return s.humidity; }
 template <> inline float getWorldValue<Pressure_t>(const Simulation::WorldSettings_t& s)    { return s.pressure; }
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS

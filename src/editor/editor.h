@@ -5,7 +5,7 @@
 
 #include <memory>
 
-namespace AirbotSimulator::Editor {
+namespace bnchx::Editor {
 
 struct IEditorBackend;
 
@@ -19,4 +19,4 @@ private:
     std::unique_ptr<IEditorBackend> backend;
 };
 
-}  // namespace AirbotSimulator::Editor
+}  // namespace bnchx::Editor

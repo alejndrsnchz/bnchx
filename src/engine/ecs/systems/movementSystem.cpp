@@ -2,7 +2,7 @@
 #include <engine/ecs/components/transform.h>
 #include <engine/ecs/components/velocity.h>
 
-namespace AirbotSimulator::ECS {
+namespace bnchx::ECS {
 
 void movementSystem(Simulation::World_t& world, float dt) {
 
@@ -16,4 +16,4 @@ void movementSystem(Simulation::World_t& world, float dt) {
   });
 }
 
-}  // namespace AirbotSimulator::ECS
+}  // namespace bnchx::ECS
